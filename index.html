@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rozmístění s Loading efektem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #111;
+            font-family: Arial, sans-serif;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; 
+            padding: 20px;
+        }
+
+        /* 1. ÚVODNÍ FOTO / PRELOADER (Přes celou obrazovku) */
+        #loading-obrazovka {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            /* ZDE si můžete změnit úvodní fotografii na pozadí */
+            background-image: url('https://images.unsplash.com/photo-1574217013471-c32c6846cef7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            z-index: 9999; /* Musí být nad vším ostatním */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Hladké zmizení úvodní obrazovky */
+            transition: opacity 0.8s ease, visibility 0.8s ease; 
+        }
+
+        /* Styl pro text/nápis uprostřed úvodní fotky */
+        #loading-text {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.4);
+            padding: 15px 30px;
+            border-radius: 8px;
+        }
+
+        /* Třída, kterou JS skryje úvodní obrazovku */
+        #loading-obrazovka.skryt {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* 2. HLAVNÍ KONTEJNER */
+        #rodic-kontejner {
+            width: 100%;
+            height: 100%;
+            position: relative; 
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* 3. POTOMCI (ZÁKLADNÍ NASTAVENÍ PRO POSTUPNÉ ZVIDITELŇOVÁNÍ) */
+        .potomek-js {
+            position: absolute;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            /* KLÍČOVÉ: Na začátku jsou všechny prvky úplně neviditelné */
+            opacity: 0; 
+            transform: scale(0.95); /* Mírně zmenšené pro hezčí efekt vynoření */
+
+            /* Nastavení animací pro změnu velikosti i pro samotné zviditelnění */
+            transition: width 0.3s ease, height 0.3s ease, left 0.3s ease, top 0.3s ease, 
+                        opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Třída, kterou JS aktivuje postupné zviditelnění */
+        .potomek-js.viditelny {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .potomek-js span {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+            background: rgba(0,0,0,0.6);
+            padding: 4px 10px;
+            border-radius: 4px;
+            z-index: 10;
+        }
+
+        .potomek-js img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- Úvodní obrazovka s fotografií přes celý webNAČÍTÁNÍ... -->
+    <div id="loading-obrazovka">
+        <div id="loading-text"></div>
+    </div>
+
+    <!-- Rodičovský kontejner -->
+    <div id="rodic-kontejner">
+        <!-- Kombinace prvků: Čistě barevné divy i reálné obrázky -->
+        <div class="potomek-js" style="background-color: #e74c3c;"><span>1</span></div>
+        <div class="potomek-js" style="width: 500px;background-color: #3498db;"><span>2</span></div>
+        
+        <!-- Obrázek na výšku -->
+        <div class="potomek-js"><span>3</span><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512.png" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style="background-color: #2ecc71;"><span>4</span></div>
+        
+        <!-- Obrázek na šířku -->
+        <div class="potomek-js"><span>5</span><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tomas_Morkes_3.png" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style="background-color: #f1c40f;"><span>6</span></div>
+        <div class="potomek-js" style="background-color: #9b59b6;"><span>7</span></div>
+        
+        <!-- Čtvercový obrázek -->
+        <div class="potomek-js"><span>8</span><img src="https://picsum.photos/200/300/?blur" alt="Obrázek"></div>
+        <!-- Kombinace prvků: Čistě barevné divy i reálné obrázky -->
+        <div class="potomek-js" style="background-color: #e74c3c;"><span>1</span></div>
+        <div class="potomek-js" style="background-color: #3498db;"><span>2</span></div>
+        
+        <!-- Obrázek na výšku -->
+        <div class="potomek-js"><span>3</span><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512.png" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style="background-color: #2ecc71;"><span>4</span></div>
+        
+        <!-- Obrázek na šířku -->
+        <div class="potomek-js"><span>5</span><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tomas_Morkes_3.png" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style="background-color: #f1c40f;"><span>6</span></div>
+        <div class="potomek-js" style="background-color: #9b59b6;"><span>7</span></div>
+        <!-- Obrázek na výšku -->
+        <div class="potomek-js"><span>3</span><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512.png" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style="background-color: #2ecc71;"><span>4</span></div>
+        
+        <!-- Obrázek na šířku -->
+        <div class="potomek-js"><span>5</span><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tomas_Morkes_3.png" alt="Obrázek"></div>
+
+        <div class="potomek-js"><span>8</span><img src="https://picsum.photos/200/300/?blur" alt="Obrázek"></div>
+        <!-- Kombinace prvků: Čistě barevné divy i reálné obrázky -->
+        <div class="potomek-js" style="background-color: #e74c3c;"><span>1</span></div>
+        <!-- Čtvercový obrázek -->
+        <div class="potomek-js"><span>8</span><img src="https://picsum.photos/200/300/?blur" alt="Obrázek"></div>
+        <div class="potomek-js"><span>3</span><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512.png" alt="Obrázek"></div>
+    </div>
+
+<script>
+// --- ZDE MŮŽETE RUČNĚ NASTAVIT PARAMETRY ROZMÍSTĚNÍ ---
+const NASTAVENI = {
+    optimalniVyskaRadku: 220, // Ideální výška řádku na velkém monitoru (v px)
+    minSirkaPrvku: 150,       // Absolutní minimální šířka, pod kterou prvek nesmí jít
+    maxSirkaPrvku: 400,       // Maximální šířka pro ochranu prvků na neúplném řádku
+    minVyskaPrvku: 120,       // Minimální povolená výška prvku
+    gap: 15,                  // Výchozí minimální mezera mezi prvky (v px)
+    maxHarmonickyGapX: 100     // ZLATÝ ŘEZ: Maximální povolená mezera na šířku (např. 3x základní gap), aby se prvky nerozletěly do krajů
+};
+
+/**
+ * Automaticky zjistí poměr stran prvku
+ */
+function ziskajPomerStran(element) {
+    const img = element.querySelector('img');
+    if (img && img.naturalWidth) {
+        return img.naturalWidth / img.naturalHeight;
+    }
+    return 4 / 3; // Výchozí poměr pro čisté divy
+}
+
+/**
+ * Hlavní symetrický vyvažovací algoritmus
+ */
+function provedDokonaleRozmisteni() {
+    const kontejner = document.getElementById('rodic-kontejner');
+    if (!kontejner) return;
+
+    const sirkaKontejneru = kontejner.clientWidth;
+    const vyskaKontejneru = kontejner.clientHeight;
+    
+    const prvky = Array.from(kontejner.getElementsByClassName('potomek-js'));
+    if (prvky.length === 0) return;
+
+    // 1. Načtení dat a poměrů stran
+    const dataPrvku = prvky.map(el => ({
+        element: el,
+        pomerStran: ziskajPomerStran(el)
+    }));
+
+    // 2. Rozdělení do vyvážených řádků podle šířky okna
+    let pocetSloupcu = 4; 
+    if (sirkaKontejneru < 600) pocetSloupcu = 1;
+    else if (sirkaKontejneru < 900) pocetSloupcu = 2;
+    else if (sirkaKontejneru < 1200) pocetSloupcu = 3;
+
+    if (pocetSloupcu > dataPrvku.length) {
+        pocetSloupcu = dataPrvku.length;
+    }
+
+    const radky = [];
+    const prvkyNaRadek = Math.ceil(dataPrvku.length / Math.ceil(dataPrvku.length / pocetSloupcu));
+
+    for (let i = 0; i < dataPrvku.length; i += prvkyNaRadek) {
+        radky.push(dataPrvku.slice(i, i + prvkyNaRadek));
+    }
+
+    // 3. Výpočet proporcí řádků
+    const vypocteneRadky = [];
+    let cisteSumarniVyskaPrvku = 0;
+
+    radky.forEach((radek, indexRádku) => {
+        const sumaPomeruStran = radek.reduce((sum, p) => sum + p.pomerStran, 0);
+        const cistaSirkaKontejneru = sirkaKontejneru - ((radek.length + 1) * NASTAVENI.gap);
+        
+        let vyskaRadku = cistaSirkaKontejneru / sumaPomeruStran;
+
+        const jePosledniRadek = (indexRádku === radky.length - 1);
+        const jeNeuplnyRadek = radek.length < prvkyNaRadek;
+
+        if (jePosledniRadek && jeNeuplnyRadek) {
+            const predchoziRadek = vypocteneRadky[indexRádku - 1];
+            vyskaRadku = predchoziRadek ? predchoziRadek.vyskaRadku : NASTAVENI.optimalniVyskaRadku;
+        }
+
+        if (vyskaRadku < NASTAVENI.minVyskaPrvku) {
+            vyskaRadku = NASTAVENI.minVyskaPrvku;
+        }
+
+        cisteSumarniVyskaPrvku += vyskaRadku;
+        vypocteneRadky.push({ radek, vyskaRadku, jePosledniRadek, jeNeuplnyRadek });
+    });
+
+    const minimalniPotrebnaVyska = cisteSumarniVyskaPrvku + ((vypocteneRadky.length + 1) * NASTAVENI.gap);
+
+    // 4. Dynamické vertikální rozestupy (osa Y)
+    let dynamickyGapY = NASTAVENI.gap;
+    let startovniY = NASTAVENI.gap;
+
+    // KONTROLA SCROLLBARU: Porovnáváme s drobnou rezervou vůči reálné výšce okna prohlížeče (window.innerHeight)
+    if (window.innerHeight > minimalniPotrebnaVyska + 40) {
+        const volneMistoNaVysku = vyskaKontejneru - cisteSumarniVyskaPrvku;
+        dynamickyGapY = volneMistoNaVysku / (vypocteneRadky.length + 1);
+        startovniY = dynamickyGapY;
+        
+        kontejner.style.height = "100%";
+        document.body.style.overflow = "hidden";
+    } else {
+        // Pokud obsah přetéká (i po návratu z fullscreenu), natvrdo vynutíme zapnutí scrollbaru
+        kontejner.style.height = `${minimalniPotrebnaVyska}px`;
+        document.body.style.overflow = "y-scroll"; 
+        document.body.style.overflowY = "auto";
+    }
+
+    let aktualniY = startovniY;
+
+    // 5. Finální umístění prvků na vypočtené souřadnice
+    vypocteneRadky.forEach(objektRadku => {
+        const { radek, vyskaRadku, jePosledniRadek, jeNeuplnyRadek } = objektRadku;
+        
+        let celkovaSirkaPrvku = 0;
+        const upravenaDataPrvku = [];
+
+        radek.forEach(prvek => {
+            let finalniSirka = vyskaRadku * prvek.pomerStran;
+            let finalniVyska = vyskaRadku;
+
+            if (finalniSirka > NASTAVENI.maxSirkaPrvku) {
+                finalniSirka = NASTAVENI.maxSirkaPrvku;
+                finalniVyska = finalniSirka / prvek.pomerStran;
+            }
+
+            if (finalniSirka < NASTAVENI.minSirkaPrvku) {
+                finalniSirka = NASTAVENI.minSirkaPrvku;
+            }
+
+            celkovaSirkaPrvku += finalniSirka;
+            upravenaDataPrvku.push({ prvek, finalniSirka, finalniVyska });
+        });
+
+        // HARMONICKÉ HORIZONTÁLNÍ ROZESTUPY (osa X)
+        const volneMistoNaSirku = sirkaKontejneru - celkovaSirkaPrvku;
+        let dynamickyGapX = volneMistoNaSirku / (radek.length + 1);
+        
+        // ZLATÝ ŘEZ / POJISTKA: Pokud mezera vyjde moc velká, zastavíme ji na maximální harmonické hodnotě
+        if (dynamickyGapX > NASTAVENI.maxHarmonickyGapX) {
+            dynamickyGapX = NASTAVENI.maxHarmonickyGapX;
+        }
+        if (dynamickyGapX < NASTAVENI.gap) {
+            dynamickyGapX = NASTAVENI.gap;
+        }
+
+        // Pokud jsme mezeru zastavili na maximu, musíme zbytek volného místa použít na vycentrování celého bloku řady
+        const realnaSirkaRadySMezerami = celkovaSirkaPrvku + (dynamickyGapX * (radek.length - 1));
+        let startovniX = (sirkaKontejneru - realnaSirkaRadySMezerami) / 2;
+
+        upravenaDataPrvku.forEach(item => {
+            let offsetOffsetY = (vyskaRadku - item.finalniVyska) / 2;
+
+            item.prvek.element.style.width = `${Math.floor(item.finalniSirka)}px`;
+            item.prvek.element.style.height = `${Math.floor(item.finalniVyska)}px`;
+            item.prvek.element.style.left = `${Math.floor(startovniX)}px`;
+            item.prvek.element.style.top = `${Math.floor(aktualniY + offsetOffsetY)}px`;
+
+            startovniX += item.finalniSirka + dynamickyGapX;
+        });
+
+        aktualniY += vyskaRadku + dynamickyGapY;
+    });
+}
+
+function spustNaoticaciEfekt() {
+    // 1. Spustíme výpočet pozic (vše proběhne na pozadí, zatímco jsou prvky neviditelné)
+    provedDokonaleRozmisteni();
+
+    // 2. Skryjeme úvodní fotografii / obrazovku
+    const loadingObrazovka = document.getElementById('loading-obrazovka');
+    if (loadingObrazovka) {
+        loadingObrazovka.classList.add('skryt');
+    }
+
+    // 3. POSTUPNÉ ROZSVÍCENÍ PRVKŮ (tzv. Stagger efekt)
+    const prvky = Array.from(document.getElementsByClassName('potomek-js'));
+    
+    prvky.forEach((prvek, index) => {
+        // Každému dalšímu prvku dáme o něco delší zpoždění (např. 100ms * index),
+        // takže se neobjeví naráz, ale budou se krásně "vynořovat" jeden po druhém.
+        setTimeout(() => {
+            prvek.classList.add('viditelny');
+        }, 50 + (index * 50)); // 300ms počkáme na zmizení úvodní fotky, pak jedeme sekvenci
+    });
+}
+
+// UDÁLOSTI PRO PREVRESIZU A OBSERVER
+window.addEventListener('resize', provedDokonaleRozmisteni);
+// Sleduje změnu stavu Fullscreenu
+document.addEventListener('fullscreenchange', () => {
+    setTimeout(provedDokonaleRozmisteni, 50);
+});
+
+window.addEventListener('load', () => {
+    setTimeout(spustNaoticaciEfekt, 50);
+
+    // NEJLEPŠÍ ŘEŠENÍ PRO KONZOLI A FULLSCREEN: ResizeObserver reaguje na změnu velikosti divu, 
+    // i když prohlížeč zapomene poslat událost "window.resize" (např. při zavření F12)
+    const kontejner = document.getElementById('rodic-kontejner');
+    if (kontejner) {
+        const observer = new ResizeObserver(() => {
+            provedDokonaleRozmisteni();
+        });
+        observer.observe(kontejner);
+    }
+});
+</script>
+</script>
+
+</body>
+</html>
