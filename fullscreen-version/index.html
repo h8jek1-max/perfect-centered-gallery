@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rozmístění s Loading efektem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #111;
+            font-family: Arial, sans-serif;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; 
+            padding: 8px;
+        }
+
+        /* 1. ÚVODNÍ FOTO / PRELOADER (Přes celou obrazovku) */
+        #loading-obrazovka {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            /* ZDE si můžete změnit úvodní fotografii na pozadí */
+            background-image: url('https://images.unsplash.com/photo-1574217013471-c32c6846cef7?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+            background-size: cover;
+            background-position: center;
+            z-index: 9999; /* Musí být nad vším ostatním */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Hladké zmizení úvodní obrazovky */
+            transition: opacity 0.3s ease, visibility 0.3s ease; 
+        }
+
+        /* Styl pro text/nápis uprostřed úvodní fotky 
+        #loading-text {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.4);
+            padding: 15px 30px;
+            border-radius: 8px;
+        }*/
+
+        /* Třída, kterou JS skryje úvodní obrazovku */
+        #loading-obrazovka.skryt {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* 2. HLAVNÍ KONTEJNER */
+        #rodic-kontejner {
+            width: 100%;
+            height: 100%;
+            position: relative; 
+            background-color: #1a1a1a;
+            border-radius: 12px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* 3. POTOMCI (ZÁKLADNÍ NASTAVENÍ PRO POSTUPNÉ center ZVIDITELŇOVÁNÍ) */
+        .potomek-js {
+            position: absolute;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: end;
+            justify-content: center;
+			  border: #8080b600 solid 4px;
+			  background-color: #8080b600;
+			  z-index: 2; cursor: pointer;
+            opacity: 0; 
+            transform: scale(0.97); /* Mírně zmenšené pro hezčí efekt vynoření cubic-bezier(1, 1, 1, 1) */
+            transition:box-shadow 0.3s,border 0.3s, width 0.3s, height 0.3s, left 0.3s, top 0.3s, 
+                        opacity 0.3s, transform 0.3s ease;
+        }
+
+		.potomek-js.viditelny:hover {
+			box-shadow: 0px 4px 15px rgba(0,0,0,1);
+			  transform: scale(1.02);
+			  border: #8080b6 solid 4px;
+			  z-index: 5;
+			transition:box-shadow 0.3s,border 0.3s, transform 0.3s;
+		} 
+		
+		
+		.potomek-js.viditelny:active {
+			box-shadow: 0px 4px 15px rgba(0,0,0,1);
+			  border: #8080b600 solid 4px;
+			opacity: 0;
+			visibility: hidden;
+			transition:box-shadow 0.3s,border 0.3s, opacity 0.3s, visibility 0.3s;
+		} 
+		
+		
+        .potomek-js.viditelny:hover span {
+			 opacity: 0;
+             transition:opacity 0.4s;
+        }    
+
+        .potomek-js.viditelny {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .potomek-js span {
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85rem;
+            background: rgba(0,0,0,1.0);
+            padding: 1px 4px;
+            border-radius: 4px;
+            z-index: 10;
+            opacity: 0.6;
+             transition:opacity 0.4s;
+        }
+
+        .potomek-js img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+ /* --- POMOCNÉ PRVKY PRO LIGHTBOX --- */
+.lightbox-pozadi {
+    position: fixed;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #1a1a1a;
+    z-index: 99;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.1s, visibility 0.1s;
+}
+/* --- HORNÍ KONTEJNER --- */
+.lightbox-horni-ovladani {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 101;
+    display: flex;
+    align-items: center;
+    gap: 0; /* Mezera se vytvoří až plynulým marginem */
+}
+
+/* --- SPOLEČNÝ STYL PRO HORNÍ TLAČÍTKA --- */
+.horni-tlacitko {
+    background: #7e7eab;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 1px 1px 7px 1px rgba(0,0,0,0.5);
+    text-shadow: 0px 2px 2px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: center;
+    transition: transform 0.2s, background-color 0.2s, opacity 0.3s;
+    opacity: 0.7;
+}
+
+.horni-tlacitko:hover {
+    transform: scale(1.1);
+    opacity: 1;
+}
+/* --- SKRYTÍ FULLSCREEN TLAČÍTKA NA MOBILECH A TABLETECH a f11 --- */
+:root:fullscreen #fullscreenBtn {
+    transform: scale(1.1);
+    opacity: 1;
+    text-shadow: 0px 1px 1px rgba(0,0,0,0.8);
+    background: #7a7ab0; /*#6a6a99 Volitelné: Mírně tmavší barva pro indikaci aktivity */
+}
+
+/* Změna ikony ve fullscreenu (rohy se otočí dovnitř) */
+:root:fullscreen #fullscreenBtn .ikona-fullscreen::before {
+    top: 2px; left: 2px !important;
+    border-width: 0 2px 2px 0 !important; /* Otočení rohů */
+}
+:root:fullscreen #fullscreenBtn .ikona-fullscreen::after {
+    bottom: 2px; right: 2px !important;
+    border-width: 2px 0 0 2px !important; /* Otočení rohů */
+}
+@media (max-width: 768px), (pointer: coarse) {
+    #fullscreenBtn {
+        display: none !important; /* Úplně odstraní tlačítko z rozvržení */
+    }
+    /* Volitelné: Pokud chcete upravit mezeru v horním panelu, 
+       když tam zůstane jen křížek X */
+    .top-ovladani {
+        gap: 0px !important; 
+    }
+}
+@media (min-width: 769px) {
+    #fullscreenBtn {
+        display: flex !important; /* Úplně odstraní tlačítko z rozvržení */
+    }
+    /* Volitelné: Pokud chcete upravit mezeru v horním panelu, 
+       když tam zůstane jen křížek X */
+    .top-ovladani {
+        gap: 0px !important; 
+    }
+}
+.fs-icon {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border: 2px solid white;
+    box-sizing: border-box;
+}
+/* Triky s maskováním rohů pro vytvoření efektu "fullscreen" závorek */
+.fs-icon::before, .fs-icon::after {
+    content: "";
+    position: absolute;
+    background: #7e7eab; /* Musí mít stejnou barvu jako pozadí tlačítka */
+    transition: background-color 0.2s;
+}
+.fs-icon::before {
+    top: -2px; bottom: -2px; left: 3px; right: 3px;
+}
+.fs-icon::after {
+    left: -2px; right: -2px; top: 3px; bottom: 3px;
+}
+.horni-tlacitko:hover .fs-icon::before,
+.horni-tlacitko:hover .fs-icon::after {
+    background: #7e7eab; /* Udržuje barvu i při hoveru */
+}
+
+/* --- KLÍČOVÉ ANIMOVANÉ SCHOVÁVÁNÍ KŘÍŽKU X --- */
+.zaviraci-tlacitko {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden; /* Skryje text uvnitř při nulové šířce */
+    /* Plynulá animace rozbalení šířky a zviditelnění */
+    transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.3s ease, visibility 0.3s, transform 0.2s;
+}
+
+/* --- STAV PŘI AKTIVNÍM LIGHTBOXU --- */
+body.lightbox-aktivni .zaviraci-tlacitko {
+    max-width: 40px; /* Dostatečné místo pro rozbalení tlačítka */
+    margin-right: 10px; /* Vyrovnané rozmístění (mezera mezi nimi) */
+    opacity: 0.7;
+    visibility: visible;
+}
+body.lightbox-aktivni .zaviraci-tlacitko:hover {
+    opacity: 1;
+    text-shadow: 0px 1px 1px rgba(0,0,0,0.8);
+}
+
+/* --- RODIČOVSKÝ KONTEJNER PRO NAVIGACI --- */
+.lightbox-ovladani {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 101;
+    /* Flexbox nastavený zprava doleva */
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center; /* Zarovnání prvků na střed na výšku */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+body.lightbox-aktivni .lightbox-ovladani {
+    opacity: 1;
+    visibility: visible;
+}
+.navigace-tlacitko {
+    background: #7e7eab;
+    color: white;
+    border: none;
+    padding: 5px 11px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 1px 1px 7px 1px rgba(0,0,0,0.5);
+    text-shadow: 0px 2px 2px rgba(0,0,0,0.5);
+    /* DŮLEŽITÉ: Animační transformace má střed (origin) na středu samotného tlačítka.
+       Díky tomu se zvětší do všech stran a neposune okolní prvky. */
+    transform-origin: center;
+    transition: opacity 0.3s, transform 0.2s, background-color 0.2s;
+    opacity: 0.7;
+}
+.navigace-tlacitko:hover {
+    transform: scale(1.1);
+    opacity: 1;
+    text-shadow: 0px 1px 1px rgba(0,0,0,0.8);
+}
+.cislo {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+    margin-left: 5px;
+    margin-right: 5px;
+    /* Aby se při změně čísla text netřásl micro-pohyby */
+    white-space: nowrap; 
+    font-family: monospace; /* Volitelné: pevná šířka číslic zajistí absolutní klid textu */
+}
+/* --- STAV PŘI AKTIVNÍM LIGHTBOXU --- */
+body.lightbox-aktivni .lightbox-pozadi {
+    opacity: 1;
+    visibility: visible;
+}
+.potomek-js.viditelny.aktivni-foto {
+   // pointer-events: none;
+    cursor: default;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 100 ; 
+	box-shadow: 0px 4px 15px black !important;
+	  border: none;
+	opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1) ; 
+	transition:box-shadow 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+}
+.potomek-js.viditelny.opac {
+	opacity: 0;
+}
+.potomek-js.aktivni-foto:hover {
+    transform: translate(-50%, -50%) scale(1) !important;
+    box-shadow: 0px 4px 15px black !important;
+    border: none !important;
+	opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 100 !important;
+}
+.potomek-js.aktivni-foto img {
+  box-shadow:0 0 17px 7px black  !important;
+  border-radius:7px;
+    object-fit: contain ; 
+}
+.potomek-js.aktivni-foto span {
+    opacity: 0;
+}
+   
+    </style>
+</head>
+<body>
+
+<div class="lightbox-pozadi" id="lightboxBg"></div>
+<div class="lightbox-horni-ovladani">
+    <button class="horni-tlacitko zaviraci-tlacitko" id="closeBtn" title="Zavřít">X</button>
+    <button class="horni-tlacitko" id="fullscreenBtn" title="Celá obrazovka">
+        <span class="fs-icon"></span>
+    </button>
+</div>
+<div class="lightbox-ovladani">
+    <button class="navigace-tlacitko" id="nextBtn">&gt;</button>
+    <div class="cislo" id="idx">1 / 12</div>
+    <button class="navigace-tlacitko" id="prevBtn">&lt;</button>
+</div>
+    <div id="loading-obrazovka">
+        <div id="loading-text"></div>
+    </div>
+
+    <!-- Rodičovský kontejner -->
+    <div id="rodic-kontejner">
+        <!-- Kombinace prvků: Čistě barevné divy i reálné obrázkywidth: 500px;<span>2</span> -->
+        <div class="potomek-js" style=""><span>Michelangelo - David</span><img src="https://media-cdn.tripadvisor.com/media/photo-s/01/33/b1/6d/no-foto-no-foto-i-snuck.jpg" alt="Obrázek"></div>
+        <div class="potomek-js" style=""><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSxFj7CeG7C3GxIRVOwDbLD5KSSsFHLR4ouM0NCjHy9A&s=10" alt="Obrázek"></div>
+        
+        <!-- Obrázek na výšku -->
+        <div class="potomek-js"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvEWl8ZybNddtZHfaIiVtkcGQy_YGRQWSjfcUFvjBiqQ&s=10" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style=""><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn6IgcCv3DroP4jRmMAx4LydcfG2O4ey4zXpZ_TbnBnA&s=10" alt="Obrázek"></div>
+        
+        <!-- Obrázek na šířku <span>5</span>-->
+        <div class="potomek-js"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc9SQ_oxhfiSH4nGn0Q14YVtRwG8q_NuNF9LHd4GrsVQ&s=10" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style=""><img src="https://www.fotolab.cz/blog/wp-content/uploads/2020/04/Fotocestopis-Kostarika-uvodni-foto.jpg" alt="Obrázek"></div>
+        <div class="potomek-js" style=""><span>V Zoo Praha se narodili karakalové</span><img src="https://www.zoopraha.cz/images/Lexikon2020/Foto_6_14-0S9A344002.jpg" alt="Obrázek"></div>
+        
+        <!-- Čtvercový obrázek -->
+        <div class="potomek-js"><img src="https://cdn.megapixel.cz/images/article-w360h5000/1/391591.jpg?v=1687330581" alt="Obrázek"></div>
+        <!-- Kombinace prvků: Čistě barevné divy i reálné obrázky -->
+        <div class="potomek-js" style=""><img src="https://www.unicef.de/252992/data/bae2d26520b69da498805b94f39b16d8/supratim-bhattacharjee-01-unicef-foto-des-jahres-2021.webp" alt="Obrázek"></div>
+        <div class="potomek-js" style=""><span>Jak jsem fotil, noční krajinu – jednoduchý návod, jak na to</span><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWabmBBf5xLfQKeyGpnYpjUHq8HXuG5pxpSbL6TcYbeg&s=10" alt="Obrázek"></div>
+        
+        <!-- Obrázek na výšku -->
+        <div class="potomek-js"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9sK5mwWHq2ieABeeNGIVKBnQrRy0gfHXjq7RWHw5mZw&s=10" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style=""><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5umjiIcrlVun06DWNBHxa1sza1nqnLZoIdeICFBFb9w&s=10" alt="Obrázek"></div>
+        
+        <!-- Obrázek na šířku -->
+        <div class="potomek-js"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD95W3WuD5LydBYFkjBgQoNPDptFrd_NQwGNmMWaEQXA&s=10" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style=""><img src="https://www.dooffy.com/USoubory/clanky/2018/letni_foto_inspirace_2018/dooffy_foto_letni_inspirace_2018_dovolena_005.jpg" alt="Obrázek"></div>
+        <div class="potomek-js" style=""><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgRt7g7QAcd9E2A_uuhHm_p08uHV07WyyGy97Ui0Jo8c1UMfKYDxu3DHOA&s=10" alt="Obrázek"></div>
+        <!-- Obrázek na výšku -->
+        <div class="potomek-js"><img src="https://www.fotoaparat.cz/storage/a/19/1931/0bgszkdw-12.jpg" alt="Obrázek"></div>
+        
+        <div class="potomek-js" style=""><img src="https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/14872092246392.webp?w=1190&h=794" alt="Obrázek"></div>
+        
+        <!-- Obrázek na šířku -->
+        <div class="potomek-js"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJmlatsRrHZGSb2kBvfNp1tSI1wh35xMCEUTfc1v_fPg&s=10" alt="Obrázek"></div>
+
+        <div class="potomek-js"><img src="https://nikonblog.cz/wp-content/uploads/2020/08/foto-denis-poltoradnev.jpg" alt="Obrázek"></div>
+        <!-- Kombinace prvků: Čistě barevné divy i reálné obrázky -->
+        <div class="potomek-js" style=""><img src="https://promli.com/static/images/app/picture_examples/34_1_720x480.webp" alt="Obrázek"></div>
+        <!-- Čtvercový obrázek -->
+        <div class="potomek-js"><span>Přirozené a radostné fotografování pro školy a školky.</span><img src="https://nataliaweddings.com/wp-content/uploads/2024/05/Rodinn%C3%A9-fotografie-Svatebn%C3%AD-a-rodinn%C3%BD-fotograf-d%C4%9Bti-t%C4%9Bhotensk%C3%A9-newborn-foto-Kyjov-B%C5%99eclav-Brno-Hodon%C3%ADn-32-3-676x1024.jpg" alt="Obrázek"></div>
+        <div class="potomek-js"><img src="https://protisedi.cz/wp-content/uploads/2019/07/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512.png" alt="Obrázek"></div>
+    </div>
+
+<script>
+// --- ZDE MŮŽETE RUČNĚ NASTAVIT PARAMETRY ROZMÍSTĚNÍ ---
+const NASTAVENI = {
+    optimalniVyskaRadku: 350, // Ideální výška řádku na velkém monitoru (v px)
+    minSirkaPrvku: 150,       // Absolutní minimální šířka, pod kterou prvek nesmí jít
+    maxSirkaPrvku: 450,       // Maximální šířka pro ochranu prvků na neúplném řádku
+    minVyskaPrvku: 200,       // Minimální povolená výška prvku
+    gap: 0,                  // Výchozí minimální mezera mezi prvky (v px)
+    maxHarmonickyGapX: 120     // ZLATÝ ŘEZ: Maximální povolená mezera na šířku (např. 3x základní gap), aby se prvky nerozletěly do krajů
+};
+
+/**
+ * Automaticky zjistí poměr stran prvku
+ */
+function ziskajPomerStran(element) {
+    const img = element.querySelector('img');
+    if (img && img.naturalWidth) {
+        return img.naturalWidth / img.naturalHeight;
+    }
+    return 4 / 3; // Výchozí poměr pro čisté divy
+}
+
+/**
+ * Hlavní symetrický vyvažovací algoritmus
+ */
+function provedDokonaleRozmisteni() {
+    const kontejner = document.getElementById('rodic-kontejner');
+    if (!kontejner) return;
+
+    const sirkaKontejneru = kontejner.clientWidth;
+    const vyskaKontejneru = kontejner.clientHeight;
+    
+    const prvky = Array.from(kontejner.getElementsByClassName('potomek-js'));
+    if (prvky.length === 0) return;
+
+    // 1. Načtení dat a poměrů stran
+    const dataPrvku = prvky.map(el => ({
+        element: el,
+        pomerStran: ziskajPomerStran(el)
+    }));
+
+    // 2. Rozdělení do vyvážených řádků podle šířky okna
+    let pocetSloupcu = 4; 
+    if (sirkaKontejneru < 600) pocetSloupcu = 1;
+    else if (sirkaKontejneru < 950) pocetSloupcu = 2;
+    else if (sirkaKontejneru < 1200) pocetSloupcu = 3;
+
+    if (pocetSloupcu > dataPrvku.length) {
+        pocetSloupcu = dataPrvku.length;
+    }
+
+    const radky = [];
+    const prvkyNaRadek = Math.ceil(dataPrvku.length / Math.ceil(dataPrvku.length / pocetSloupcu));
+
+    for (let i = 0; i < dataPrvku.length; i += prvkyNaRadek) {
+        radky.push(dataPrvku.slice(i, i + prvkyNaRadek));
+    }
+
+    // 3. Výpočet proporcí řádků
+    const vypocteneRadky = [];
+    let cisteSumarniVyskaPrvku = 0;
+
+    radky.forEach((radek, indexRádku) => {
+        const sumaPomeruStran = radek.reduce((sum, p) => sum + p.pomerStran, 0);
+        const cistaSirkaKontejneru = sirkaKontejneru - ((radek.length + 1) * NASTAVENI.gap);
+        
+        let vyskaRadku = cistaSirkaKontejneru / sumaPomeruStran;
+
+        const jePosledniRadek = (indexRádku === radky.length - 1);
+        const jeNeuplnyRadek = radek.length < prvkyNaRadek;
+
+        if (jePosledniRadek && jeNeuplnyRadek) {
+            const predchoziRadek = vypocteneRadky[indexRádku - 1];
+            vyskaRadku = predchoziRadek ? predchoziRadek.vyskaRadku : NASTAVENI.optimalniVyskaRadku;
+        }
+
+        if (vyskaRadku < NASTAVENI.minVyskaPrvku) {
+            vyskaRadku = NASTAVENI.minVyskaPrvku;
+        }
+
+        cisteSumarniVyskaPrvku += vyskaRadku;
+        vypocteneRadky.push({ radek, vyskaRadku, jePosledniRadek, jeNeuplnyRadek });
+    });
+
+    const minimalniPotrebnaVyska = cisteSumarniVyskaPrvku + ((vypocteneRadky.length + 1) * NASTAVENI.gap);
+
+    // 4. Dynamické vertikální rozestupy (osa Y)
+    let dynamickyGapY = NASTAVENI.gap;
+    let startovniY = NASTAVENI.gap;
+
+    // KONTROLA SCROLLBARU: Porovnáváme s drobnou rezervou vůči reálné výšce okna prohlížeče (window.innerHeight)
+    if (window.innerHeight > minimalniPotrebnaVyska + 40) {
+        const volneMistoNaVysku = vyskaKontejneru - cisteSumarniVyskaPrvku;
+        dynamickyGapY = volneMistoNaVysku / (vypocteneRadky.length + 1);
+        startovniY = dynamickyGapY;
+        
+        kontejner.style.height = "100%";
+        document.body.style.overflow = "hidden";
+    } else {
+        // Pokud obsah přetéká (i po návratu z fullscreenu), natvrdo vynutíme zapnutí scrollbaru
+        kontejner.style.height = `${minimalniPotrebnaVyska}px`;
+        document.body.style.overflow = "y-scroll"; 
+        document.body.style.overflowY = "auto";
+    }
+
+    let aktualniY = startovniY;
+
+    // 5. Finální umístění prvků na vypočtené souřadnice
+    vypocteneRadky.forEach(objektRadku => {
+        const { radek, vyskaRadku, jePosledniRadek, jeNeuplnyRadek } = objektRadku;
+        
+        let celkovaSirkaPrvku = 0;
+        const upravenaDataPrvku = [];
+
+        radek.forEach(prvek => {
+            let finalniSirka = vyskaRadku * prvek.pomerStran;
+            let finalniVyska = vyskaRadku;
+
+            if (finalniSirka > NASTAVENI.maxSirkaPrvku) {
+                finalniSirka = NASTAVENI.maxSirkaPrvku;
+                finalniVyska = finalniSirka / prvek.pomerStran;
+            }
+
+            if (finalniSirka < NASTAVENI.minSirkaPrvku) {
+                finalniSirka = NASTAVENI.minSirkaPrvku;
+            }
+
+            celkovaSirkaPrvku += finalniSirka;
+            upravenaDataPrvku.push({ prvek, finalniSirka, finalniVyska });
+        });
+
+        // HARMONICKÉ HORIZONTÁLNÍ ROZESTUPY (osa X)
+        const volneMistoNaSirku = sirkaKontejneru - celkovaSirkaPrvku;
+        let dynamickyGapX = volneMistoNaSirku / (radek.length + 1);
+        
+        // ZLATÝ ŘEZ / POJISTKA: Pokud mezera vyjde moc velká, zastavíme ji na maximální harmonické hodnotě
+        if (dynamickyGapX > NASTAVENI.maxHarmonickyGapX) {
+            dynamickyGapX = NASTAVENI.maxHarmonickyGapX;
+        }
+        if (dynamickyGapX < NASTAVENI.gap) {
+            dynamickyGapX = NASTAVENI.gap;
+        }
+
+        // Pokud jsme mezeru zastavili na maximu, musíme zbytek volného místa použít na vycentrování celého bloku řady
+        const realnaSirkaRadySMezerami = celkovaSirkaPrvku + (dynamickyGapX * (radek.length - 1));
+        let startovniX = (sirkaKontejneru - realnaSirkaRadySMezerami) / 2;
+
+        upravenaDataPrvku.forEach(item => {
+            let offsetOffsetY = (vyskaRadku - item.finalniVyska) / 2;
+
+            item.prvek.element.style.width = `${Math.floor(item.finalniSirka)}px`;
+            item.prvek.element.style.height = `${Math.floor(item.finalniVyska)}px`;
+            item.prvek.element.style.left = `${Math.floor(startovniX)}px`;
+            item.prvek.element.style.top = `${Math.floor(aktualniY + offsetOffsetY)}px`;
+
+            startovniX += item.finalniSirka + dynamickyGapX;
+        });
+
+        aktualniY += vyskaRadku + dynamickyGapY;
+    });
+}
+
+function spustNaoticaciEfekt() {
+    // 1. Spustíme výpočet pozic (vše proběhne na pozadí, zatímco jsou prvky neviditelné)
+    provedDokonaleRozmisteni();
+
+    // 2. Skryjeme úvodní fotografii / obrazovku
+    const loadingObrazovka = document.getElementById('loading-obrazovka');
+    if (loadingObrazovka) {
+        loadingObrazovka.classList.add('skryt');
+    }
+
+    // 3. POSTUPNÉ ROZSVÍCENÍ PRVKŮ (tzv. Stagger efekt)
+    const prvky = Array.from(document.getElementsByClassName('potomek-js'));
+    
+    prvky.forEach((prvek, index) => {
+        // Každému dalšímu prvku dáme o něco delší zpoždění (např. 100ms * index),
+        // takže se neobjeví naráz, ale budou se krásně "vynořovat" jeden po druhém.
+        setTimeout(() => {
+            prvek.classList.add('viditelny');
+        }, 10 + (index * 30)); // 300ms počkáme na zmizení úvodní fotky, pak jedeme sekvenci
+    });
+}
+
+// UDÁLOSTI PRO PREVRESIZU A OBSERVER
+window.addEventListener('resize', provedDokonaleRozmisteni);
+document.addEventListener('fullscreenchange', () => {
+    setTimeout(provedDokonaleRozmisteni, 50);
+});
+
+window.addEventListener('load', () => {
+    setTimeout(spustNaoticaciEfekt, 10);
+    const kontejner = document.getElementById('rodic-kontejner');
+    if (kontejner) {
+        const observer = new ResizeObserver(() => {
+            provedDokonaleRozmisteni();
+                setTimeout(() => {
+			inicializujLightbox();
+			tlacitkoFullscreen.style.visibility="visible";
+    }, 500);
+        });
+        observer.observe(kontejner);
+    }
+});
+
+const pozadi = document.getElementById('lightboxBg');
+const tlacitkoX = document.getElementById('closeBtn');
+const tlacitkoFullscreen = document.getElementById('fullscreenBtn');
+const tlacitkoPrev = document.getElementById('prevBtn');
+const tlacitkoNext = document.getElementById('nextBtn');
+const idxc = document.getElementById('idx');
+const body = document.body;
+let aktualniAktivniPrvek = null;
+let vsechnyFotky = [];
+let aktualniIndex = 0;
+
+function inicializujLightbox() {
+    vsechnyFotky = Array.from(document.querySelectorAll('.potomek-js'));
+    vsechnyFotky.forEach((potomek, index) => {
+        potomek.addEventListener('click', (e) => {
+            aktualniAktivniPrvek = potomek;
+            aktualniIndex = index; 
+            idxc.innerHTML=aktualniIndex+1+"/"+vsechnyFotky.length;
+			tlacitkoX.style.display = 'flex';
+			body.classList.add('lightbox-aktivni');
+			potomek.classList.add('aktivni-foto');
+        });
+    });
+}
+function zmenFotku(smer) {
+    if (!aktualniAktivniPrvek) return;
+    if (vsechnyFotky.length === 0 || !aktualniAktivniPrvek) return;
+    aktualniAktivniPrvek.classList.remove('aktivni-foto');
+    let novyIndex = aktualniIndex + smer;//alert(potomci.length);
+    if (novyIndex < 0) novyIndex = vsechnyFotky.length - 1; // Zpět na konec
+    if (novyIndex >= vsechnyFotky.length) novyIndex = 0;    // Zpět na začátek
+    aktualniIndex = novyIndex;
+    idxc.innerHTML=aktualniIndex+1+"/"+vsechnyFotky.length;
+    aktualniAktivniPrvek = vsechnyFotky[aktualniIndex];
+    aktualniAktivniPrvek.classList.add('aktivni-foto');
+}
+function zavritLightbox() {
+    if (!aktualniAktivniPrvek) return;
+			aktualniAktivniPrvek.classList.add('opac');
+    setTimeout(() => {
+        if (aktualniAktivniPrvek) {
+   /* if (document.fullscreenElement) {
+        document.exitFullscreen().catch(err => console.log(err));
+    } */
+    body.classList.remove('lightbox-aktivni');
+    aktualniAktivniPrvek.classList.remove('aktivni-foto');
+    tlacitkoX.style.display = 'none';
+    setTimeout(() => {
+    aktualniAktivniPrvek.classList.remove('opac');
+            aktualniAktivniPrvek = null;
+    }, 300);
+        }
+    }, 200);
+}
+tlacitkoFullscreen.style.visibility="hidden";
+function prepniFullscreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+            console.error(`Chyba při zapínání Fullscreenu: ${err.message}`);
+        });
+    } else {
+        document.exitFullscreen();
+    }
+}
+tlacitkoX.addEventListener('click', (e) => {
+    e.stopPropagation();
+    zavritLightbox();
+});
+tlacitkoFullscreen.addEventListener('click', (e) => {
+    e.stopPropagation();
+    prepniFullscreen();
+});
+tlacitkoPrev.addEventListener('click', (e) => {
+    e.stopPropagation(); //     Zabrání tomu, aby kliknutí propadlo na pozadí a zavřelo lightbox
+    zmenFotku(-1);
+});
+tlacitkoNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    zmenFotku(1);
+});
+
+</script>
+</script>
+
+</body>
+</html>
