@@ -14,32 +14,43 @@
 <!-- ============================================================
      GALERIE: stačí kontejner s <img> (src, alt). Šířka/výška obrázku
      se bere z atributů width/height nebo data-w/data-h (rychlé, doporučeno);
-     chybí-li, zjistí se z načteného obrázku (s procenty průběhu).
+     chybí-li, zjistí se z načteného obrázku (s procenty průběhu)
+     a zapíše se zpět do <img>.
      Volitelně: data-nahled (malý náhled do přehledu), data-full (velký do prohlížeče).
      ============================================================ -->
 <div id="galerie">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/no-foto-no-foto-i-snuck_VI1Z.jpg" width="430" height="581" alt="Michelangelo - David">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_002_VI1Z.jpeg" width="394" height="581" alt="Obrázek 2">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_008_VI1Z.jpeg" width="386" height="484" alt="Obrázek 3">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_007_VI1Z.jpeg" width="438" height="484" alt="Obrázek 4">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_010_VI1Z.jpeg" width="412" height="231" alt="Obrázek 5">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Fotocestopis-Kostarika-uvodni-foto_VI1Z.jpg" width="412" height="231" alt="Obrázek 6">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Foto_6_14-0S9A344002_VI1Z.jpg" width="450" height="300" alt="V Zoo Praha se narodili karakalové">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/391591_VI1Z.jpg" width="253" height="380" alt="Obrázek 8">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/supratim-bhattacharjee-01-unicef-foto-des-jahres-2021_VI1Z.jpeg" width="355" height="236" alt="Obrázek 9">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_003_VI1Z.jpeg" width="450" height="226" alt="Jak jsem fotil, noční krajinu – jednoduchý návod, jak na to">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_VI1Z.jpeg" width="429" height="286" alt="Obrázek 11">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_004_VI1Z.jpeg" width="395" height="286" alt="Obrázek 12">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_009_VI1Z.jpeg" width="275" height="367" alt="Obrázek 13">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/dooffy_foto_letni_inspirace_2018_dovolena_005_VI1Z.jpg" width="450" height="301" alt="Obrázek 14">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_005_VI1Z.jpeg" width="334" height="490" alt="Obrázek 15">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/0bgszkdw-12_VI1Z.jpg" width="450" height="450" alt="Obrázek 16">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/14872092246392_VI1Z.webp" width="412" height="275" alt="Obrázek 17">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_006_VI1Z.jpeg" width="412" height="275" alt="Obrázek 18">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/foto-denis-poltoradnev_VI1Z.jpg" width="253" height="380" alt="Obrázek 19">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/34_1_720x480_VI1Z.webp" width="450" height="300" alt="Obrázek 20">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Rodinn%C3%A9-fotografie-Svatebn%C3%AD-a-rodinn%C3%BD-fotograf-d%C4%9Bti_VI1Z.jpg" width="252" height="381" alt="Přirozené a radostné fotografování pro školy a školky.">
-  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512_VI1Z.png" width="450" height="300" alt="Obrázek 22">
+        <img src="https://media-cdn.tripadvisor.com/media/photo-s/01/33/b1/6d/no-foto-no-foto-i-snuck.jpg" alt="Obrázek">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSxFj7CeG7C3GxIRVOwDbLD5KSSsFHLR4ouM0NCjHy9A&s=10" alt="Michelangelo - David">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvEWl8ZybNddtZHfaIiVtkcGQy_YGRQWSjfcUFvjBiqQ&s=10" alt="Obrázek">
+        
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn6IgcCv3DroP4jRmMAx4LydcfG2O4ey4zXpZ_TbnBnA&s=10" alt="Obrázek">
+        
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc9SQ_oxhfiSH4nGn0Q14YVtRwG8q_NuNF9LHd4GrsVQ&s=10" alt="Obrázek">
+        
+        <img src="https://www.fotolab.cz/blog/wp-content/uploads/2020/04/Fotocestopis-Kostarika-uvodni-foto.jpg" alt="Obrázek">
+        <img src="https://www.zoopraha.cz/images/Lexikon2020/Foto_6_14-0S9A344002.jpg" alt="V Zoo Praha se narodili karakalové">
+        
+        <img src="https://cdn.megapixel.cz/images/article-w360h5000/1/391591.jpg?v=1687330581" alt="Obrázek">
+        <img src="https://www.unicef.de/252992/data/bae2d26520b69da498805b94f39b16d8/supratim-bhattacharjee-01-unicef-foto-des-jahres-2021.webp" alt="Obrázek">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWabmBBf5xLfQKeyGpnYpjUHq8HXuG5pxpSbL6TcYbeg&s=10" alt="Jak jsem fotil, noční krajinu – jednoduchý návod, jak na to">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9sK5mwWHq2ieABeeNGIVKBnQrRy0gfHXjq7RWHw5mZw&s=10" alt="Obrázek">
+        
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5umjiIcrlVun06DWNBHxa1sza1nqnLZoIdeICFBFb9w&s=10" alt="Obrázek">
+        
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD95W3WuD5LydBYFkjBgQoNPDptFrd_NQwGNmMWaEQXA&s=10" alt="Obrázek">
+        
+        <img src="https://www.dooffy.com/USoubory/clanky/2018/letni_foto_inspirace_2018/dooffy_foto_letni_inspirace_2018_dovolena_005.jpg" alt="Obrázek">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgRt7g7QAcd9E2A_uuhHm_p08uHV07WyyGy97Ui0Jo8c1UMfKYDxu3DHOA&s=10" alt="Obrázek">
+        <img src="https://www.fotoaparat.cz/storage/a/19/1931/0bgszkdw-12.jpg" alt="Obrázek">
+        
+        <img src="https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/14872092246392.webp?w=1190&h=794" alt="Obrázek">
+        
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJmlatsRrHZGSb2kBvfNp1tSI1wh35xMCEUTfc1v_fPg&s=10" alt="Obrázek">
+
+        <img src="https://nikonblog.cz/wp-content/uploads/2020/08/foto-denis-poltoradnev.jpg" alt="Obrázek">
+        <img src="https://promli.com/static/images/app/picture_examples/34_1_720x480.webp" alt="Obrázek">
+        <img src="https://nataliaweddings.com/wp-content/uploads/2024/05/Rodinn%C3%A9-fotografie-Svatebn%C3%AD-a-rodinn%C3%BD-fotograf-d%C4%9Bti-t%C4%9Bhotensk%C3%A9-newborn-foto-Kyjov-B%C5%99eclav-Brno-Hodon%C3%ADn-32-3-676x1024.jpg" alt="Přirozené a radostné fotografování pro školy a školky.">
+        <img src="https://protisedi.cz/wp-content/uploads/2019/07/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512.png" alt="Obrázek">
 </div>
 
 <!-- ============================================================
@@ -59,6 +70,18 @@
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const EPS = 0.1;
+const MIN_POMER = 0.15;
+const MAX_POMER = 6;
+const VYCHOZI_POMER = 4 / 3;
+const VYCHOZI_W = 800;
+const VYCHOZI_H = 600;
+
+function bezpecnyPomer(w, h) {
+    if (!Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) return VYCHOZI_POMER;
+    const k = w / h;
+    if (!Number.isFinite(k) || k <= 0) return VYCHOZI_POMER;
+    return clamp(k, MIN_POMER, MAX_POMER);
+}
 
 /* ---------- STYLY (vloží se samy) ---------- */
 const CSS = `
@@ -124,10 +147,11 @@ function vlozCSS() {
 /* ---------- rozměr z čísla (px) nebo textu: '40%', '30vw', '30vh' ---------- */
 function rozmer(v, ref, vw, vh, vychozi) {
     if (v == null || v === '') return vychozi;
-    if (typeof v === 'number') return Math.min(v, ref);
+    if (typeof v === 'number') return Number.isFinite(v) && v >= 0 ? Math.min(v, ref) : vychozi;
     const m = String(v).trim().match(/^([\d.]+)\s*(px|%|vw|vh)?$/i);
     if (!m) return vychozi;
     const n = parseFloat(m[1]), u = (m[2] || 'px').toLowerCase();
+    if (!Number.isFinite(n) || n < 0) return vychozi;
     return Math.min(ref, u === '%' ? ref * n / 100 : u === 'vw' ? vw * n / 100 : u === 'vh' ? vh * n / 100 : n);
 }
 
@@ -151,10 +175,13 @@ function rozlozStranky(poly, W, H, o) {
     const num = (a, b) => a - b;
 
     poly.forEach((p, i) => {
-        let h = clamp(o.optH, Math.min(o.minH, maxH), maxH), w = h * p.k;
-        if (w > maxW) { w = maxW; h = w / p.k; }
-        if (h > maxH) { h = maxH; w = h * p.k; }
-        const el = { i, k: p.k, l: 0, t: 0, r: w, b: h, mw: Math.min(maxW, w * o.maxZ), mh: Math.min(maxH, h * o.maxZ) };
+        const k = bezpecnyPomer(p.k, 1);
+        let h = clamp(o.optH, Math.min(o.minH, maxH), maxH), w = h * k;
+        if (w > maxW) { w = maxW; h = w / k; }
+        if (h > maxH) { h = maxH; w = h * k; }
+        if (!Number.isFinite(w) || w <= 0) w = Math.min(100, maxW);
+        if (!Number.isFinite(h) || h <= 0) h = Math.min(75, maxH);
+        const el = { i, k, l: 0, t: 0, r: w, b: h, mw: Math.min(maxW, w * o.maxZ), mh: Math.min(maxH, h * o.maxZ) };
         const najdi = arr => {                                    // první volné místo shora dolů, zleva doprava
             const xs = [0], ys = [0];
             arr.forEach(u => { xs.push(u.r + g); ys.push(u.b + g); });
@@ -172,6 +199,7 @@ function rozlozStranky(poly, W, H, o) {
     });
 
     strany.forEach(arr => {
+        if (!arr.length) return;
         const steny = el => {
             let L = 0, R = Wi, T = 0, B = Hi;
             for (let j = 0; j < arr.length; j++) {
@@ -257,31 +285,81 @@ class Galerie {
     _sber() {
         const imgs = Array.from(this.c.querySelectorAll('img'));
         this.items = imgs.map(im => {
-            const w = parseFloat(im.dataset.w || im.getAttribute('width')), h = parseFloat(im.dataset.h || im.getAttribute('height'));
+            const rawW = parseFloat(im.dataset.w || im.getAttribute('width'));
+            const rawH = parseFloat(im.dataset.h || im.getAttribute('height'));
+            const maRozmer = Number.isFinite(rawW) && rawW > 0 && Number.isFinite(rawH) && rawH > 0;
             const sp = im.parentElement && im.parentElement !== this.c ? im.parentElement.querySelector('span') : null;
-            const src = im.getAttribute('src');
+            const src = (im.getAttribute('src') || '').trim();
+            const k = maRozmer ? bezpecnyPomer(rawW, rawH) : 0;
             return {
-                src: im.dataset.nahled || src, full: im.dataset.full || src,
+                src: (im.dataset.nahled || src).trim(),
+                full: (im.dataset.full || src).trim(),
                 alt: (im.dataset.popis || (sp && sp.textContent.trim()) || im.getAttribute('alt') || '').trim(),
-                k: (w > 0 && h > 0) ? w / h : 0, x: 0, y: 0, w: 0, h: 0, s: 0
+                natW: maRozmer ? Math.round(rawW) : 0,
+                natH: maRozmer ? Math.round(rawH) : 0,
+                k,
+                x: 0, y: 0, w: 0, h: 0, s: 0
             };
         });
     }
 
-    // poměry stran: z atributů, jinak z načtených obrázků (s procenty průběhu)
+    // původní rozměry ze zdroje: z atributů, jinak z načteného obrázku (s procenty průběhu a ochranou proti zacyklení)
     async _rozmery() {
-        const chybi = this.items.filter(it => !it.k);
+        const chybi = this.items.filter(it => !it.k && it.src);
+        this.items.forEach(it => {
+            if (!it.k && !it.src) {
+                it.natW = VYCHOZI_W;
+                it.natH = VYCHOZI_H;
+                it.k = VYCHOZI_POMER;
+            }
+        });
         if (!chybi.length) return;
         let hotovo = 0;
-        const upd = () => { this.stav.textContent = 'Zjišťuji rozměry obrázků… ' + hotovo + ' / ' + chybi.length + ' (' + Math.round(hotovo / chybi.length * 100) + ' %)'; };
+        const total = chybi.length;
+        const upd = () => {
+            if (!this.stav || !this.stav.isConnected) return;
+            this.stav.textContent = 'Zjišťuji rozměry obrázků… ' + hotovo + ' / ' + total + ' (' + Math.round(hotovo / total * 100) + ' %)';
+        };
         upd();
-        await Promise.all(chybi.map(it => new Promise(res => {
+
+        const nactiJeden = it => new Promise(res => {
+            let uzavreno = false;
             const im = new Image();
-            const hot = () => { hotovo++; upd(); im.src = ''; res(); };
-            im.onload = () => { it.k = im.naturalWidth / im.naturalHeight || 4 / 3; hot(); };
-            im.onerror = () => { it.k = 4 / 3; hot(); };
-            im.src = it.src;
-        })));
+            const dokonci = (nw, nh) => {
+                if (uzavreno) return;
+                uzavreno = true;
+                clearTimeout(casovac);
+                im.onload = null;
+                im.onerror = null;
+                if (nw > 0 && nh > 0) {
+                    it.natW = Math.round(nw);
+                    it.natH = Math.round(nh);
+                    it.k = bezpecnyPomer(nw, nh);
+                } else {
+                    it.natW = VYCHOZI_W;
+                    it.natH = VYCHOZI_H;
+                    it.k = VYCHOZI_POMER;
+                }
+                hotovo++;
+                upd();
+                try { im.src = ''; } catch (e) {}
+                res();
+            };
+            const casovac = setTimeout(() => dokonci(0, 0), 8000);
+            im.onload = () => dokonci(im.naturalWidth, im.naturalHeight);
+            im.onerror = () => dokonci(0, 0);
+            try {
+                im.src = it.src;
+            } catch (e) {
+                dokonci(0, 0);
+            }
+        });
+
+        // postupné dávkování po 6 obrázcích, aby nedošlo k zahlcení prohlížeče nebo sítě
+        const davka = 6;
+        for (let i = 0; i < chybi.length; i += davka) {
+            await Promise.all(chybi.slice(i, i + davka).map(nactiJeden));
+        }
     }
 
     /* ---------- DOM ---------- */
@@ -354,7 +432,7 @@ class Galerie {
 
     /* ---------- start / rozložení ---------- */
     _start() {
-        this.stav.remove();
+        if (this.stav && this.stav.isConnected) this.stav.remove();
         this._layout();
         this.pg = 0; this._okno(true); this._navAkt();
         window.addEventListener('scroll', () => this._naScroll(), Object.assign({ passive: true }, this.sig));
@@ -394,7 +472,7 @@ class Galerie {
                 maxW: rozmer(o.maxSirka, W, vw, vh, Infinity), maxH: rozmer(o.maxVyska, Hu, vw, vh, Infinity),
                 optH: rozmer(o.optVyska, Hu, vw, vh, Hu / 3)
             });
-            this.P = r.P; this.W = W;
+            this.P = Math.max(1, r.P); this.W = W;
             r.pos.forEach((p, i) => Object.assign(this.items[i], p));
             this.wrap.style.height = (this.P * this.Hp) + 'px';
             if ((this.c.clientWidth || vw) === W) break;
@@ -455,7 +533,14 @@ class Galerie {
         t.className = 'g-tile' + (this.lbOpen && i === this.idx ? ' skryty' : ''); t.dataset.i = i;
         t.tabIndex = 0; t.setAttribute('role', 'button'); if (it.alt) t.setAttribute('aria-label', it.alt);
         t.style.cssText = 'left:' + Math.round(it.x) + 'px;top:' + Math.round(it.s * this.Hp + it.y) + 'px;width:' + Math.round(it.w) + 'px;height:' + Math.round(it.h) + 'px';
-        const im = document.createElement('img'); im.src = it.src; im.alt = it.alt; im.decoding = 'async'; im.draggable = false;
+        const im = document.createElement('img');
+        im.src = it.src; im.alt = it.alt; im.decoding = 'async'; im.draggable = false;
+        if (it.natW > 0 && it.natH > 0) {
+            im.width = it.natW;
+            im.height = it.natH;
+            im.dataset.w = String(it.natW);
+            im.dataset.h = String(it.natH);
+        }
         t.appendChild(im);
         if (it.alt) { const c = document.createElement('span'); c.className = 'g-cap'; c.textContent = it.alt; t.appendChild(c); }
         return t;
@@ -544,7 +629,8 @@ class Galerie {
 
     _fitObr(zachovej) {
         const it = this.items[this.idx], A = this.A, m = 6, z = this.z;
-        const w = Math.min(A.w - 2 * m, (A.h - 2 * m) * it.k), h = w / it.k;
+        const k = bezpecnyPomer(it.k, 1);
+        const w = Math.min(A.w - 2 * m, (A.h - 2 * m) * k), h = w / k;
         z.w = w; z.h = h;
         this.limg.style.width = w + 'px'; this.limg.style.height = h + 'px';
         if (!zachovej) { z.s = 1; }
@@ -586,7 +672,7 @@ class Galerie {
 
     _minimapa() {
         const z = this.z, A = this.A; if (z.s <= 1.001 || this.mm.hidden) return;
-        const k = z.w / z.h, mw = Math.min(100, 64 * k), mh = mw / k;
+        const k = bezpecnyPomer(z.w, z.h), mw = Math.min(100, 64 * k), mh = mw / k;
         this.mm.style.width = (mw + 4) + 'px'; this.mm.style.height = (mh + 4) + 'px';       // + 2×2px rámeček
         if (!this.mm.hidden) {                                                               // vystředěná kousek nad tlačítkem minimapy
             const rb = this.B.mb.getBoundingClientRect(), sw = mw + 4;
@@ -636,7 +722,8 @@ class Galerie {
         img.style.opacity = '1';
         this.z.s = 1;
         const z = this.z, A = this.A, m = 6;
-        const w = Math.min(A.w - 2 * m, (A.h - 2 * m) * it.k), h = w / it.k;
+        const k = bezpecnyPomer(it.k, 1);
+        const w = Math.min(A.w - 2 * m, (A.h - 2 * m) * k), h = w / k;
         z.w = w; z.h = h; img.style.width = w + 'px'; img.style.height = h + 'px';
         this._nactiObr(i, true);
         const cx = (A.w - w) / 2, cy = (A.h - h) / 2;
@@ -826,7 +913,7 @@ window.GalerieRozloz = rozlozStranky;
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    new Galerie('galerie', { gap: '1.5%', maxSirka: '45%', maxVyska: '60%', optVyska: '45%', optVyska: '45%'});
+    new Galerie('galerie', { gap: '1.5%', maxSirka: '45%', maxVyska: '60%', optVyska: '45%'});
     // new Galerie('galerie', { gap: '1.5%', maxSirka: '45%', maxVyska: '60%' });
 });
 </script>
