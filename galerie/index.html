@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotogalerie</title>
+<style>
+  html, body { margin: 0; }
+  body { background: #111; padding: 8px; font-family: Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     GALERIE: stačí kontejner s <img> (src, alt). Šířka/výška obrázku
+     se bere z atributů width/height nebo data-w/data-h (rychlé, doporučeno);
+     chybí-li, zjistí se z načteného obrázku (s procenty průběhu).
+     Volitelně: data-nahled (malý náhled do přehledu), data-full (velký do prohlížeče).
+     ============================================================ -->
+<div id="galerie">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/no-foto-no-foto-i-snuck_VI1Z.jpg" width="430" height="581" alt="Michelangelo - David">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_002_VI1Z.jpeg" width="394" height="581" alt="Obrázek 2">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_008_VI1Z.jpeg" width="386" height="484" alt="Obrázek 3">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_007_VI1Z.jpeg" width="438" height="484" alt="Obrázek 4">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_010_VI1Z.jpeg" width="412" height="231" alt="Obrázek 5">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Fotocestopis-Kostarika-uvodni-foto_VI1Z.jpg" width="412" height="231" alt="Obrázek 6">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Foto_6_14-0S9A344002_VI1Z.jpg" width="450" height="300" alt="V Zoo Praha se narodili karakalové">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/391591_VI1Z.jpg" width="253" height="380" alt="Obrázek 8">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/supratim-bhattacharjee-01-unicef-foto-des-jahres-2021_VI1Z.jpeg" width="355" height="236" alt="Obrázek 9">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_003_VI1Z.jpeg" width="450" height="226" alt="Jak jsem fotil, noční krajinu – jednoduchý návod, jak na to">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_VI1Z.jpeg" width="429" height="286" alt="Obrázek 11">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_004_VI1Z.jpeg" width="395" height="286" alt="Obrázek 12">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_009_VI1Z.jpeg" width="275" height="367" alt="Obrázek 13">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/dooffy_foto_letni_inspirace_2018_dovolena_005_VI1Z.jpg" width="450" height="301" alt="Obrázek 14">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_005_VI1Z.jpeg" width="334" height="490" alt="Obrázek 15">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/0bgszkdw-12_VI1Z.jpg" width="450" height="450" alt="Obrázek 16">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/14872092246392_VI1Z.webp" width="412" height="275" alt="Obrázek 17">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/images_006_VI1Z.jpeg" width="412" height="275" alt="Obrázek 18">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/foto-denis-poltoradnev_VI1Z.jpg" width="253" height="380" alt="Obrázek 19">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/34_1_720x480_VI1Z.webp" width="450" height="300" alt="Obrázek 20">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Rodinn%C3%A9-fotografie-Svatebn%C3%AD-a-rodinn%C3%BD-fotograf-d%C4%9Bti_VI1Z.jpg" width="252" height="381" alt="Přirozené a radostné fotografování pro školy a školky.">
+  <img src="Rozm%C3%ADst%C4%9Bn%C3%AD%20s%20Loading%20efektem_files/Tom%C3%A1%C5%A1_Hul%C3%ADk-768x512_VI1Z.png" width="450" height="300" alt="Obrázek 22">
+</div>
+
+<!-- ============================================================
+     KNIHOVNA Galerie
+       new Galerie('galerie');
+       new Galerie('galerie', {
+         gap: 12,                // nejmenší mezera mezi fotkami: px nebo '2%', '1vw', '2vh'
+         maxSirka: '60%',        // největší šířka fotky v přehledu: px, '%', 'vw' (nejvýš šířka okna)
+         maxVyska: '70%',        // největší výška fotky v přehledu: px, '%', 'vh' (nejvýš výška stránky)
+         optVyska: '33%',        // výchozí výška fotky před zvětšením do volného místa
+         strankovani: true       // false = plynulý přehled bez stránkovače, vše v DOMu
+       });
+     ============================================================ -->
+<script>
+(function () {
+'use strict';
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const EPS = 0.1;
+
+/* ---------- STYLY (vloží se samy) ---------- */
+const CSS = `
+.g-wrap{position:relative;background:#1a1a1a;border-radius:12px;box-shadow:inset 0 0 20px rgba(0,0,0,.8);overflow:hidden;overflow-anchor:none}
+.g-stav{color:#bbb;font-size:14px;padding:14px}
+.g-tile{position:absolute;box-sizing:border-box;border-radius:8px;overflow:hidden;cursor:pointer;background:#8080b600;border:4px solid #8080b600;
+  box-shadow:0 4px 15px rgba(0,0,0,.5);opacity:0;transform:scale(.97);z-index:2;outline:none;
+  transition:opacity .3s,transform .3s,box-shadow .3s,border-color .3s}
+.g-tile.v{opacity:1;transform:none}
+.g-tile.skryty{visibility:hidden}
+.g-tile:focus-visible{border-color:#8080b6}
+@media (hover:hover){.g-tile.v:hover{box-shadow:0 4px 15px #000;transform:scale(1.02);border-color:#8080b6;z-index:5}}
+.g-tile img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.g-cap{position:absolute;left:0;right:0;bottom:0;max-height:60%;overflow:hidden;box-sizing:border-box;padding:14px 6px 4px;color:#fff;font-size:12px;line-height:1.3;text-align:center;
+  background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .25s;pointer-events:none}
+.g-info .g-tile .g-cap{opacity:1}
+
+/* prohlížeč jedné fotky */
+.g-lb{position:fixed;inset:0;z-index:100;display:none;touch-action:none;overscroll-behavior:contain}
+.g-lb-bg{position:absolute;inset:0;background:#1a1a1a;opacity:0;transition:opacity .3s}
+.g-lb.on .g-lb-bg{opacity:1}
+.g-stage{position:absolute;left:0;top:0;right:0;touch-action:none;cursor:default}
+.g-stage.zoom{cursor:grab}.g-stage.drag{cursor:grabbing}
+.g-limg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;border-radius:7px;box-shadow: 0 0 50px 1px #000000c9;user-select:none;-webkit-user-drag:none;max-width:none}
+.g-alt{position:absolute;display:none;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;padding:10px 14px;text-align:center;color:#fff;font-size:15px;line-height:1.4;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:102;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* ovládání dole (styl tlačítek z mrizka_webu.html) */
+.g-nav{position:fixed;right:10px;bottom:10px;z-index:101;display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100vw - 20px);padding:4px 8px;border-radius:20px;backdrop-filter:blur(5px)}
+.g-b{background:#0679ec;color:#fff;border:1px solid #3333335e;box-sizing:border-box;min-width:38px;height:36px;padding:0 8px;border-radius:30px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  font-family:open sans,sans-serif;font-size:19px;font-weight:bold;line-height:1;transition:box-shadow .3s,border .3s,text-shadow .3s,background .3s,transform .3s,opacity .3s;box-shadow:0 4px 15px rgba(0,0,0,.7);text-shadow:0 1px 3px #000000b5;-webkit-tap-highlight-color:transparent;user-select:none}
+.g-b:hover{background:#245382}
+.g-b:active{transform:scale(.95)}
+.g-b[hidden]{display:none!important}
+.g-b.pan{background:#16a085;font-size:15px}.g-b.pan:hover{background:#0b7760}
+.g-b.dis{opacity:.4;cursor:default}
+.g-b svg{display:block}
+.g-cnt{background:#16a085;min-width:75px}
+.g-cnt:hover{background:#0b7760;text-shadow:0 1px 2px #0000006b;border:1px solid #3333331c;box-shadow:0 2px 7px rgba(0,0,0,.65)}
+.g-nav.lbm .g-cnt,.g-nav.lbm .g-cnt:hover,.g-nav.lbm .g-cnt:active,.g-nav.lbm .g-cnt:focus,.g-nav.lbm .g-cnt:disabled{all:unset!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:70px!important;height:36px!important;color:#ddd!important;font:15px monospace!important;line-height:1!important;pointer-events:none!important;cursor:default!important;user-select:none!important}
+.g-nav.ovm .lb,.g-nav.lbm .ov{display:none!important}
+.g-nav.meri .lb{display:inline-flex!important}
+.g-b.on{background:#245382}
+.g-b.g-ph{visibility:hidden}
+.g-mm{position:fixed;z-index:104;box-sizing:border-box;border:2px solid rgba(255,255,255,.75);border-radius:6px;background:rgba(255,255,255,.14);backdrop-filter:blur(4px);cursor:pointer;touch-action:none;box-shadow:0 4px 15px rgba(0,0,0,.5)}
+.g-mm[hidden]{display:none!important}
+.g-nav.lbm{touch-action:none}
+.g-mmv{position:absolute;box-sizing:border-box;border:2px solid #e52b2b;background:rgba(229,43,43,.18);border-radius:2px;pointer-events:none}
+
+/* výběr stránky */
+.g-menu{position:fixed;display:none;box-sizing:border-box;padding:8px;border-radius:20px;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end;gap:7px;width:max-content;max-width:calc(100vw - 20px);overflow-y:auto;z-index:103;backdrop-filter:blur(5px)}
+.g-pn{border:1px solid #3333335e;width:40px;height:40px;min-width:40px;border-radius:30px;cursor:pointer;font-family:open sans,sans-serif;font-size:16px;font-weight:bold;color:#ececec;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;box-shadow:0 4px 15px rgba(0,0,0,.26);text-shadow:0 1px 2px #000000f2;background:#16a085;padding:0}
+.g-pn:hover{color:#fff;background:#0b7760;text-shadow:0 1px 2px #0000006b;box-shadow:0 2px 7px rgba(0,0,0,.17)}
+.g-pn.aktivni{background:#f57b2a;color:#fff;border-color:#e67e22;transform:scale(1.08)}
+@media (max-width:600px){.g-b{min-width:34px;height:34px;font-size:17px;padding:0 6px}.g-nav{gap:6px;right:4px;bottom:4px}}
+`;
+function vlozCSS() {
+    if (document.getElementById('g-styly')) return;
+    const s = document.createElement('style'); s.id = 'g-styly'; s.textContent = CSS; document.head.appendChild(s);
+}
+
+/* ---------- rozměr z čísla (px) nebo textu: '40%', '30vw', '30vh' ---------- */
+function rozmer(v, ref, vw, vh, vychozi) {
+    if (v == null || v === '') return vychozi;
+    if (typeof v === 'number') return Math.min(v, ref);
+    const m = String(v).trim().match(/^([\d.]+)\s*(px|%|vw|vh)?$/i);
+    if (!m) return vychozi;
+    const n = parseFloat(m[1]), u = (m[2] || 'px').toLowerCase();
+    return Math.min(ref, u === '%' ? ref * n / 100 : u === 'vw' ? vw * n / 100 : u === 'vh' ? vh * n / 100 : n);
+}
+
+/* ============================================================
+   ROZLOŽENÍ (logika z mrizka_webu: první volné místo i v předchozích řádcích,
+   pak zvětšení do volného místa se zachováním poměru a vycentrování se všech stran)
+   Pracuje po stránkách, takže je rychlé i pro stovky fotek.
+   poly: [{k: poměr šířka/výška}], vrací {pos:[{s,x,y,w,h}], P}
+   ============================================================ */
+function rozlozStranky(poly, W, H, o) {
+    const g = o.gap, Wi = Math.max(20, W - 2 * g), Hi = Math.max(20, H - 2 * g);
+    const maxW = Math.min(o.maxW || Infinity, Wi), maxH = Math.min(o.maxH || Infinity, Hi);
+    const strany = [[]];
+    const kolize = (arr, x, y, w, h, ign) => {
+        for (let i = 0; i < arr.length; i++) {
+            const u = arr[i]; if (u === ign) continue;
+            if (x < u.r + g - EPS && x + w > u.l - g + EPS && y < u.b + g - EPS && y + h > u.t - g + EPS) return true;
+        }
+        return false;
+    };
+    const num = (a, b) => a - b;
+
+    poly.forEach((p, i) => {
+        let h = clamp(o.optH, Math.min(o.minH, maxH), maxH), w = h * p.k;
+        if (w > maxW) { w = maxW; h = w / p.k; }
+        if (h > maxH) { h = maxH; w = h * p.k; }
+        const el = { i, k: p.k, l: 0, t: 0, r: w, b: h, mw: Math.min(maxW, w * o.maxZ), mh: Math.min(maxH, h * o.maxZ) };
+        const najdi = arr => {                                    // první volné místo shora dolů, zleva doprava
+            const xs = [0], ys = [0];
+            arr.forEach(u => { xs.push(u.r + g); ys.push(u.b + g); });
+            xs.sort(num); ys.sort(num);
+            for (const y of ys) {
+                if (y + h > Hi + EPS) break;
+                for (const x of xs) { if (x + w > Wi + EPS) break; if (!kolize(arr, x, y, w, h)) return [x, y]; }
+            }
+            return null;
+        };
+        let cur = strany[strany.length - 1], pos = najdi(cur);
+        if (!pos) { cur = []; strany.push(cur); pos = [0, 0]; }
+        el.l = pos[0]; el.t = pos[1]; el.r = el.l + w; el.b = el.t + h;
+        cur.push(el);
+    });
+
+    strany.forEach(arr => {
+        const steny = el => {
+            let L = 0, R = Wi, T = 0, B = Hi;
+            for (let j = 0; j < arr.length; j++) {
+                const u = arr[j]; if (u === el) continue;
+                const yo = el.t < u.b + g - EPS && el.b > u.t - g + EPS, xo = el.l < u.r + g - EPS && el.r > u.l - g + EPS;
+                if (yo) { if (u.r <= el.l + EPS) L = Math.max(L, u.r + g); if (u.l >= el.r - EPS) R = Math.min(R, u.l - g); }
+                if (xo) { if (u.b <= el.t + EPS) T = Math.max(T, u.b + g); if (u.t >= el.b - EPS) B = Math.min(B, u.t - g); }
+            }
+            return [L, R, T, B];
+        };
+        for (let it = 0; it < o.iter; it++) {
+            let zm = false;
+            arr.forEach(el => {
+                let [L, R, T, B] = steny(el);
+                let w = el.r - el.l, h = el.b - el.t;
+                // zvětšení do volného místa (poměr stran zůstává)
+                const vx = (R - L) - w, vy = (B - T) - h;
+                if (vx > 2 || vy > 2) {
+                    const dw = Math.min(vx * 0.35, vy * 0.35 * el.k, el.mw - w, (el.mh - h) * el.k);
+                    if (dw > 0.5) {
+                        const nw = w + dw, nh = nw / el.k, nl = el.l - dw / 2, nt = el.t - (nh - h) / 2;
+                        if (nl >= L - EPS && nl + nw <= R + EPS && nt >= T - EPS && nt + nh <= B + EPS && !kolize(arr, nl, nt, nw, nh, el)) {
+                            el.l = nl; el.t = nt; el.r = nl + nw; el.b = nt + nh; w = nw; h = nh; zm = true;
+                        }
+                    }
+                }
+                // vycentrování ve volné buňce vodorovně i svisle
+                if (R - L > w + 1) {
+                    const d = L + (R - L - w) / 2 - el.l;
+                    if (Math.abs(d) > 0.5) {
+                        let mv = d * 0.5; if (Math.abs(mv) < 1) mv = Math.sign(d);
+                        const nl = el.l + mv;
+                        if (nl >= L - EPS && nl + w <= R + EPS && !kolize(arr, nl, el.t, w, h, el)) { el.l = nl; el.r = nl + w; zm = true; }
+                    }
+                }
+                if (B - T > h + 1) {
+                    const d = T + (B - T - h) / 2 - el.t;
+                    if (Math.abs(d) > 0.5) {
+                        let mv = d * 0.5; if (Math.abs(mv) < 1) mv = Math.sign(d);
+                        const nt = el.t + mv;
+                        if (nt >= T - EPS && nt + h <= B + EPS && !kolize(arr, el.l, nt, w, h, el)) { el.t = nt; el.b = nt + h; zm = true; }
+                    }
+                }
+            });
+            if (!zm) break;
+        }
+        // celý blok stránky na střed
+        const minX = Math.min(...arr.map(e => e.l)), maxX = Math.max(...arr.map(e => e.r));
+        const minY = Math.min(...arr.map(e => e.t)), maxY = Math.max(...arr.map(e => e.b));
+        const dx = (Wi - (maxX - minX)) / 2 - minX, dy = (Hi - (maxY - minY)) / 2 - minY;
+        arr.forEach(e => { e.l += dx; e.r += dx; e.t += dy; e.b += dy; });
+    });
+
+    const pos = new Array(poly.length);
+    strany.forEach((arr, s) => arr.forEach(e => { pos[e.i] = { s, x: g + e.l, y: g + e.t, w: e.r - e.l, h: e.b - e.t }; }));
+    return { pos, P: strany.length };
+}
+
+/* ============================================================
+   GALERIE
+   ============================================================ */
+class Galerie {
+    constructor(id, opt) {
+        const c = document.getElementById(id);
+        if (!c) { console.error('Galerie: chybí kontejner ' + id); return; }
+        const reg = (window.galerieInstance = window.galerieInstance || {});
+        if (reg[id] && reg[id].c === c) return reg[id];
+        reg[id] = this;
+        this.c = c;
+        this.o = Object.assign({ gap: 12, maxSirka: null, maxVyska: null, optVyska: '33%', minVyska: 70, soused: 1, strankovani: true, okraj: 8, maxZvetseni: Infinity, iter: 80 }, opt || {});
+        this.paging = !!this.o.strankovani;
+        this.ac = new AbortController(); this.sig = { signal: this.ac.signal };
+        this.tiles = new Map();
+        this.info = false; this.lbOpen = false; this.idx = 0; this.pg = 0; this.P = 1; this.Hp = 600;
+        this.z = { s: 1, ox: 0, oy: 0, w: 0, h: 0 }; this.A = { w: 0, h: 0 }; this.maxZ = 8; this.rez = 0;
+        vlozCSS();
+        this._sber();
+        this._postav();
+        this._rozmery().then(() => this._start());
+    }
+
+    /* ---------- vstup: <img> z kontejneru ---------- */
+    _sber() {
+        const imgs = Array.from(this.c.querySelectorAll('img'));
+        this.items = imgs.map(im => {
+            const w = parseFloat(im.dataset.w || im.getAttribute('width')), h = parseFloat(im.dataset.h || im.getAttribute('height'));
+            const sp = im.parentElement && im.parentElement !== this.c ? im.parentElement.querySelector('span') : null;
+            const src = im.getAttribute('src');
+            return {
+                src: im.dataset.nahled || src, full: im.dataset.full || src,
+                alt: (im.dataset.popis || (sp && sp.textContent.trim()) || im.getAttribute('alt') || '').trim(),
+                k: (w > 0 && h > 0) ? w / h : 0, x: 0, y: 0, w: 0, h: 0, s: 0
+            };
+        });
+    }
+
+    // poměry stran: z atributů, jinak z načtených obrázků (s procenty průběhu)
+    async _rozmery() {
+        const chybi = this.items.filter(it => !it.k);
+        if (!chybi.length) return;
+        let hotovo = 0;
+        const upd = () => { this.stav.textContent = 'Zjišťuji rozměry obrázků… ' + hotovo + ' / ' + chybi.length + ' (' + Math.round(hotovo / chybi.length * 100) + ' %)'; };
+        upd();
+        await Promise.all(chybi.map(it => new Promise(res => {
+            const im = new Image();
+            const hot = () => { hotovo++; upd(); im.src = ''; res(); };
+            im.onload = () => { it.k = im.naturalWidth / im.naturalHeight || 4 / 3; hot(); };
+            im.onerror = () => { it.k = 4 / 3; hot(); };
+            im.src = it.src;
+        })));
+    }
+
+    /* ---------- DOM ---------- */
+    _postav() {
+        const c = this.c;
+        c.textContent = '';
+        this.stav = document.createElement('div'); this.stav.className = 'g-stav'; c.appendChild(this.stav);
+        const w = this.wrap = document.createElement('div'); w.className = 'g-wrap'; c.appendChild(w);
+
+        // prohlížeč jedné fotky
+        const lb = this.lb = document.createElement('div'); lb.className = 'g-lb';
+        lb.innerHTML = '<div class="g-lb-bg"></div><div class="g-stage"><img class="g-limg" alt="" draggable="false"></div><div class="g-alt"></div>';
+        document.body.appendChild(lb);
+        this.stage = lb.querySelector('.g-stage'); this.limg = lb.querySelector('.g-limg'); this.alt = lb.querySelector('.g-alt');
+
+        // ovládání dole; pořadí v DOMu = zprava doleva
+        const nav = this.nav = document.createElement('div'); nav.className = 'g-nav ovm';
+        const B = {};
+        const mk = (k, cls, html, title) => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'g-b ' + cls; b.innerHTML = html; b.title = title; b.hidden = true; B[k] = b; nav.appendChild(b); return b;
+        };
+        const lupa = z => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/><path d="M7.2 10h5.6"/>' + (z ? '<path d="M10 7.2v5.6"/>' : '') + '</svg>';
+        mk('dn', 'ov', '▼', 'Další stránka'); mk('up', 'ov', '▲', 'Předchozí stránka');
+        mk('nx', 'lb', '▶', 'Další obrázek'); mk('pv', 'lb', '◀', 'Předchozí obrázek');
+        mk('cnt', 'g-cnt', '1 / 1', 'Výběr stránky');
+        mk('mb', 'lb', '<svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="15" rx="2"/><rect x="12.5" y="6.5" width="6" height="6" rx="1"/></svg>', 'Minimapa: ukázat / skrýt');
+        mk('pr', 'lb pan', '▶', 'Posun doprava'); mk('pl', 'lb pan', '◀', 'Posun doleva'); mk('pd', 'lb pan', '▼', 'Posun dolů'); mk('pu', 'lb pan', '▲', 'Posun nahoru');
+        mk('zi', 'lb', lupa(true), 'Přiblížit'); mk('zo', 'lb', lupa(false), 'Oddálit'); mk('cl', 'lb', '×', 'Zavřít');
+        // tlačítko i: vzhled jako ostatní, při zapnutí zůstává styl hover; zapnutí/vypnutí jako „Klikni na mě“ z tlacitko.html
+        const inf = mk('inf', '', 'i', 'Zobrazit / skrýt popisek (alt) obrázků'); inf.hidden = false;
+        inf.addEventListener('pointerdown', () => inf.classList.add('g-stisk'));
+        inf.addEventListener('pointerup', () => { if (!inf.classList.contains('g-stisk')) return; inf.classList.remove('g-stisk'); this._nastavInfo(!this.info); });
+        inf.addEventListener('pointerleave', () => inf.classList.remove('g-stisk'));
+        inf.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._nastavInfo(!this.info); } });
+        this.infBtn = inf;
+        // plovoucí minimapa (samostatný prvek, vystředěný nad tlačítkem)
+        const mm = this.mm = document.createElement('div'); mm.className = 'g-mm'; mm.hidden = true; mm.title = 'Tažením červeného obdélníku posouváte obrázek';
+        mm.innerHTML = '<div class="g-mmv"></div>'; document.body.appendChild(mm); this.mmv = mm.firstChild; this.mmOn = true;
+        B.mb.classList.add('on');
+        B.mb.addEventListener('click', () => { this.mmOn = !this.mmOn; B.mb.classList.toggle('on', this.mmOn); this._ui(); });
+        this.B = B;
+        document.body.appendChild(nav);
+        nav.addEventListener('wheel', e => { if (this.lbOpen) e.preventDefault(); }, { passive: false });
+        lb.querySelector('.g-lb-bg').addEventListener('click', () => this._lbZavri());
+
+        this.menu = document.createElement('div'); this.menu.className = 'g-menu'; document.body.appendChild(this.menu);
+
+        // události tlačítek
+        B.dn.addEventListener('click', () => this._skocStr(this._strana() + 1));
+        B.up.addEventListener('click', () => this._skocStr(this._strana() - 1));
+        B.cnt.addEventListener('click', e => { e.stopPropagation(); if (!this.lbOpen) this._menuToggle(); });
+        B.nx.addEventListener('click', () => this._zmenFotku(1));
+        B.pv.addEventListener('click', () => this._zmenFotku(-1));
+        B.zi.addEventListener('click', () => this._zoomStred(1.6));
+        B.zo.addEventListener('click', () => this._zoomStred(1 / 1.6));
+        B.cl.addEventListener('click', () => this._lbZavri());
+        const krok = (dx, dy) => () => this._posun(dx, dy);
+        B.pr.addEventListener('click', krok(-0.35, 0)); B.pl.addEventListener('click', krok(0.35, 0));
+        B.pd.addEventListener('click', krok(0, -0.35)); B.pu.addEventListener('click', krok(0, 0.35));
+        this._mmEvents();
+        this._stageEvents();
+    }
+
+    _nastavInfo(v) {
+        this.info = !!v;
+        this.infBtn.classList.toggle('on', this.info);
+        this.wrap.classList.toggle('g-info', this.info);          // popisky u dlaždic v přehledu
+        this._alt();
+    }
+
+    /* ---------- start / rozložení ---------- */
+    _start() {
+        this.stav.remove();
+        this._layout();
+        this.pg = 0; this._okno(true); this._navAkt();
+        window.addEventListener('scroll', () => this._naScroll(), Object.assign({ passive: true }, this.sig));
+        let to, w0 = innerWidth, h0 = innerHeight;
+        window.addEventListener('resize', () => {
+            clearTimeout(to);
+            to = setTimeout(() => {
+                const dw = Math.abs(innerWidth - w0), dh = Math.abs(innerHeight - h0);
+                if (dw === 0 && dh < 60 && !this.lbOpen) return;      // jen lišta prohlížeče na mobilu
+                w0 = innerWidth; h0 = innerHeight; this._poResize();
+            }, 150);
+        }, this.sig);
+        document.addEventListener('keydown', e => this._klavesy(e), this.sig);
+        document.addEventListener('click', e => { if (this.menu.style.display === 'flex' && !this.menu.contains(e.target)) this._menuZavri(); }, this.sig);
+        this.wrap.addEventListener('click', e => {
+            const t = e.target.closest('.g-tile'); if (t) this._lbOtevri(+t.dataset.i);
+        }, this.sig);
+        this.wrap.addEventListener('keydown', e => {
+            const t = e.target.closest && e.target.closest('.g-tile');
+            if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this._lbOtevri(+t.dataset.i); }
+        }, this.sig);
+    }
+
+    y0() { return this.wrap.getBoundingClientRect().top + window.scrollY - this.o.okraj; }
+
+    _layout() {
+        const o = this.o, vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
+        this.Hp = Math.max(200, vh - 2 * o.okraj);
+        this.rez = this.paging ? 56 : 0;                           // místo dole pro ovládání stránkování
+        const Hu = Math.max(150, this.Hp - this.rez);
+        this.wrap.style.width = '';
+        for (let pokus = 0; pokus < 2; pokus++) {                  // po vzniku posuvníku se šířka změní, přepočítáme
+            const W = this.c.clientWidth || vw;
+            const gap = Math.max(0, rozmer(o.gap, Math.min(W, Hu) / 4, vw, vh, 12));
+            const r = rozlozStranky(this.items, W, Hu, {
+                gap, iter: o.iter, minH: o.minVyska, maxZ: o.maxZvetseni,
+                maxW: rozmer(o.maxSirka, W, vw, vh, Infinity), maxH: rozmer(o.maxVyska, Hu, vw, vh, Infinity),
+                optH: rozmer(o.optVyska, Hu, vw, vh, Hu / 3)
+            });
+            this.P = r.P; this.W = W;
+            r.pos.forEach((p, i) => Object.assign(this.items[i], p));
+            this.wrap.style.height = (this.P * this.Hp) + 'px';
+            if ((this.c.clientWidth || vw) === W) break;
+        }
+        // hranice stránek v seznamu položek (položky jsou po stránkách souvislé)
+        this.pg0 = new Array(this.P + 1).fill(this.items.length);
+        for (let i = this.items.length - 1; i >= 0; i--) this.pg0[this.items[i].s] = i;
+        for (let p = this.P - 1; p >= 0; p--) if (this.pg0[p] > this.pg0[p + 1]) this.pg0[p] = this.pg0[p + 1];
+    }
+
+    _poResize() {
+        const prvni = this.pg0 ? this.pg0[this.pg] : 0, otevrena = this.lbOpen;
+        this._layout();
+        this.tiles.forEach(t => t.remove()); this.tiles.clear();
+        const s = this.items[prvni] ? this.items[prvni].s : 0;
+        this.pg = clamp(s, 0, this.P - 1);
+        window.scrollTo(0, this.y0() + this.pg * this.Hp);
+        this._okno(false); this._navAkt();
+        if (otevrena) { this._meritLb(); this._fitObr(true); }
+    }
+
+    /* ---------- virtualizace: v DOMu jen aktuální stránka a sousední ---------- */
+    _naScroll() {
+        if (this._raf) return;
+        this._raf = requestAnimationFrame(() => {
+            this._raf = 0;
+            if (this.lbOpen || this._lock) return;
+            const p = clamp(Math.round((window.scrollY - this.y0()) / this.Hp), 0, this.P - 1);
+            if (p !== this.pg) { this.pg = p; this._okno(true); }
+            this._navAkt();
+        });
+    }
+    _strana() { return this.pg; }
+
+    _okno(fade) {
+        const n = this.items.length;
+        let a = 0, b = n;
+        if (this.paging) { a = this.pg0[Math.max(0, this.pg - this.o.soused)]; b = this.pg0[Math.min(this.P, this.pg + this.o.soused + 1)]; }
+        this.tiles.forEach((t, i) => { if (i < a || i >= b) { t.remove(); this.tiles.delete(i); } });
+        const fr = document.createDocumentFragment(), nove = [];
+        for (let i = a; i < b; i++) {
+            if (this.tiles.has(i)) continue;
+            const t = this._tile(i); this.tiles.set(i, t); fr.appendChild(t); nove.push(t);
+        }
+        this.wrap.appendChild(fr);
+        if (nove.length) {
+            void this.wrap.offsetWidth;
+            requestAnimationFrame(() => nove.forEach((t, k) => {
+                if (fade) t.style.transitionDelay = Math.min(k * 25, 300) + 'ms';
+                t.classList.add('v');
+                if (fade) setTimeout(() => { t.style.transitionDelay = ''; }, 700);
+            }));
+        }
+    }
+
+    _tile(i) {
+        const it = this.items[i], t = document.createElement('div');
+        t.className = 'g-tile' + (this.lbOpen && i === this.idx ? ' skryty' : ''); t.dataset.i = i;
+        t.tabIndex = 0; t.setAttribute('role', 'button'); if (it.alt) t.setAttribute('aria-label', it.alt);
+        t.style.cssText = 'left:' + Math.round(it.x) + 'px;top:' + Math.round(it.s * this.Hp + it.y) + 'px;width:' + Math.round(it.w) + 'px;height:' + Math.round(it.h) + 'px';
+        const im = document.createElement('img'); im.src = it.src; im.alt = it.alt; im.decoding = 'async'; im.draggable = false;
+        t.appendChild(im);
+        if (it.alt) { const c = document.createElement('span'); c.className = 'g-cap'; c.textContent = it.alt; t.appendChild(c); }
+        return t;
+    }
+
+    /* ---------- skok na stránku (zprůhlednění → přeskok → odprůhlednění) ---------- */
+    _skocStr(k) {
+        if (this._lock) return;
+        k = clamp(k, 0, this.P - 1);
+        this._lock = true;
+        const w = this.wrap;
+        w.style.transition = 'opacity .16s ease-in-out'; w.style.opacity = '0';
+        setTimeout(() => {
+            window.scrollTo({ top: this.y0() + k * this.Hp, behavior: 'auto' });
+            this.pg = k; this._okno(false); this._navAkt();
+            setTimeout(() => {
+                w.style.opacity = '1';
+                setTimeout(() => { w.style.transition = ''; w.style.opacity = ''; this._lock = false; }, 300);
+            }, 50);
+        }, 300);
+    }
+
+    _menuToggle() { this.menu.style.display === 'flex' ? this._menuZavri() : this._menuOtevri(); }
+    _menuZavri() { this.menu.style.display = 'none'; }
+    _menuOtevri() {
+        const m = this.menu, N = this.P, cur = this.pg;
+        m.textContent = '';
+        const fr = document.createDocumentFragment();
+        for (let i = 0; i < N; i++) {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'g-pn' + (i === cur ? ' aktivni' : ''); b.textContent = i + 1;
+            b.addEventListener('click', () => { this._menuZavri(); this._skocStr(i); });
+            fr.appendChild(b);
+        }
+        m.appendChild(fr);
+        m.style.width = 'auto'; m.style.maxHeight = 'none'; m.style.display = 'flex';
+        const rb = this.B.cnt.getBoundingClientRect(), cs = getComputedStyle(m), gap = parseFloat(cs.gap) || 7;
+        const padX = (parseFloat(cs.paddingLeft) || 8) * 2, padY = (parseFloat(cs.paddingTop) || 8) * 2;
+        const bw = 40, bh = 40, maxW = innerWidth - 20;
+        let best = 1, minD = Infinity;
+        for (let u = 1; u <= N; u++) {                              // obdélník v poměru zlatého řezu
+            const w = u * bw + (u - 1) * gap + padX; if (w > maxW && u > 1) break;
+            const rows = Math.ceil(N / u), h = rows * bh + (rows - 1) * gap + padY, d = Math.abs(w / h - 1.618);
+            if (d < minD) { minD = d; best = u; }
+        }
+        m.style.width = Math.ceil(Math.min(maxW, best * bw + (best - 1) * gap + padX)) + 'px';
+        m.style.maxHeight = Math.max(80, rb.top - 10) + 'px';
+        const mw = m.offsetWidth;
+        m.style.left = Math.round(Math.max(10, Math.min(rb.left + rb.width / 2 - mw / 2, innerWidth - mw - 10))) + 'px';
+        m.style.bottom = Math.round(innerHeight - rb.top) + 'px';
+        const a = m.querySelector('.aktivni'); if (a) m.scrollTop = a.offsetTop - m.clientHeight / 2 + a.offsetHeight / 2;
+    }
+
+    /* ---------- ovládání dole: co se kdy ukazuje ---------- */
+    _navAkt() {
+        const B = this.B, lb = this.lbOpen && !this.zavira, n = this.items.length, z = this.z, A = this.A;
+        this.nav.classList.toggle('lbm', lb); this.nav.classList.toggle('ovm', !lb);
+        const show = (b, v) => { b.hidden = !v; };
+        const pg = this.paging && this.P > 1;
+        show(B.dn, !lb && pg && this.pg < this.P - 1); show(B.up, !lb && pg && this.pg > 0);
+        show(B.cnt, lb || pg);
+        B.cnt.textContent = lb ? (this.idx + 1) + ' / ' + n : (this.pg + 1) + ' / ' + this.P;
+        B.cnt.title = lb ? '' : 'Výběr stránky'; B.cnt.tabIndex = lb ? -1 : 0; B.cnt.disabled = lb; if (lb && document.activeElement === B.cnt) B.cnt.blur();
+        show(B.nx, lb); show(B.pv, lb);                                    // šipky obrázků drží své místo, aby se čítač a minimapa neposouvaly
+        B.nx.classList.toggle('g-ph', lb && this.idx >= n - 1); B.pv.classList.toggle('g-ph', lb && this.idx <= 0);
+        const zoomed = lb && z.s > 1.001, W = z.w * z.s, H = z.h * z.s;
+        show(B.pr, zoomed && W > A.w + 1 && z.ox > A.w - W + 1); show(B.pl, zoomed && W > A.w + 1 && z.ox < -1);
+        show(B.pd, zoomed && H > A.h + 1 && z.oy > A.h - H + 1); show(B.pu, zoomed && H > A.h + 1 && z.oy < -1);
+        show(B.mb, zoomed); this.mm.hidden = !(zoomed && this.mmOn);
+        show(B.zi, lb); B.zi.classList.toggle('dis', z.s >= this.maxZ - 0.01);
+        show(B.zo, zoomed); show(B.cl, lb);
+    }
+
+    /* ============================================================
+       PROHLÍŽEČ JEDNÉ FOTKY
+       ============================================================ */
+    _meritLb() {                                                   // výška ovládání = rezerva dole (s nejvíce tlačítky)
+        const nav = this.nav, was = nav.className;
+        nav.className = 'g-nav lbm meri';
+        const h = nav.offsetHeight || 46;
+        nav.className = was;
+        this.barH = h + 10 + 6;
+        const dolu = this.barH;
+        this.stage.style.bottom = dolu + 'px';
+        this.A = { w: this.lb.clientWidth || document.documentElement.clientWidth, h: Math.max(80, (this.lb.clientHeight || innerHeight) - dolu) };
+    }
+
+    _fitObr(zachovej) {
+        const it = this.items[this.idx], A = this.A, m = 6, z = this.z;
+        const w = Math.min(A.w - 2 * m, (A.h - 2 * m) * it.k), h = w / it.k;
+        z.w = w; z.h = h;
+        this.limg.style.width = w + 'px'; this.limg.style.height = h + 'px';
+        if (!zachovej) { z.s = 1; }
+        this._nastavTr(z.s, z.ox, z.oy, false);
+        if (z.s <= 1) this._nastavTr(1, (A.w - w) / 2, (A.h - h) / 2, false);
+    }
+
+    _omez(s, ox, oy) {
+        const z = this.z, A = this.A, W = z.w * s, H = z.h * s;
+        ox = W <= A.w ? (A.w - W) / 2 : clamp(ox, A.w - W, 0);
+        oy = H <= A.h ? (A.h - H) / 2 : clamp(oy, A.h - H, 0);
+        return [ox, oy];
+    }
+
+    _nastavTr(s, ox, oy, anim) {
+        const z = this.z;
+        s = clamp(s, 1, this.maxZ);
+        [ox, oy] = this._omez(s, ox, oy);
+        z.s = s; z.ox = ox; z.oy = oy;
+        const st = this.limg.style;
+        st.transition = anim ? 'transform .22s ease-out' : 'none';
+        st.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+        this.stage.classList.toggle('zoom', s > 1.001);
+        if (!this._uiRaf) this._uiRaf = requestAnimationFrame(() => { this._uiRaf = 0; this._ui(); });
+    }
+
+    _ui() { this._navAkt(); this._minimapa(); this._alt(); }
+
+    _zoomBod(s2, px, py, anim) {
+        const z = this.z; s2 = clamp(s2, 1, this.maxZ);
+        const k = s2 / z.s;
+        this._nastavTr(s2, px - (px - z.ox) * k, py - (py - z.oy) * k, anim);
+    }
+    _zoomStred(f) {
+        const z = this.z, s2 = z.s * f < 1.05 ? 1 : z.s * f;
+        this._zoomBod(s2, this.A.w / 2, this.A.h / 2, true);
+    }
+    _posun(fx, fy) { const z = this.z; this._nastavTr(z.s, z.ox + fx * this.A.w, z.oy + fy * this.A.h, true); }
+
+    _minimapa() {
+        const z = this.z, A = this.A; if (z.s <= 1.001 || this.mm.hidden) return;
+        const k = z.w / z.h, mw = Math.min(100, 64 * k), mh = mw / k;
+        this.mm.style.width = (mw + 4) + 'px'; this.mm.style.height = (mh + 4) + 'px';       // + 2×2px rámeček
+        if (!this.mm.hidden) {                                                               // vystředěná kousek nad tlačítkem minimapy
+            const rb = this.B.mb.getBoundingClientRect(), sw = mw + 4;
+            this.mm.style.left = Math.round(clamp(rb.left + rb.width / 2 - sw / 2, 6, innerWidth - sw - 6)) + 'px';
+            this.mm.style.bottom = Math.round(innerHeight - rb.top + 8) + 'px';
+        }
+        const W = z.w * z.s, H = z.h * z.s;
+        const vw = Math.min(1, A.w / W), vh = Math.min(1, A.h / H);
+        const fx = W > A.w ? -z.ox / W : (1 - vw) / 2, fy = H > A.h ? -z.oy / H : (1 - vh) / 2;
+        const v = this.mmv.style;
+        v.left = (fx * mw) + 'px'; v.top = (fy * mh) + 'px'; v.width = (vw * mw) + 'px'; v.height = (vh * mh) + 'px';
+    }
+    _mmEvents() {
+        const mm = this.mm; let drag = false;
+        const nastav = e => {
+            const r = mm.getBoundingClientRect(), z = this.z, A = this.A;
+            const fx = clamp((e.clientX - r.left - 2) / (r.width - 4), 0, 1), fy = clamp((e.clientY - r.top - 2) / (r.height - 4), 0, 1);
+            this._nastavTr(z.s, A.w / 2 - fx * z.w * z.s, A.h / 2 - fy * z.h * z.s, false);
+        };
+        mm.addEventListener('pointerdown', e => { drag = true; mm.setPointerCapture(e.pointerId); nastav(e); e.preventDefault(); e.stopPropagation(); });
+        mm.addEventListener('pointermove', e => { if (drag) nastav(e); });
+        const konec = () => { drag = false; };
+        mm.addEventListener('pointerup', konec); mm.addEventListener('pointercancel', konec);
+    }
+
+    // popisek: vycentrovaný text, roste od spodního okraje (viditelné části) obrázku nahoru, případně s posuvníkem
+    _alt() {
+        const a = this.alt, it = this.items[this.idx];
+        if (!this.lbOpen || !this.info || !it || !it.alt || this.zavira) { a.style.display = 'none'; return; }
+        if (a.textContent !== it.alt) a.textContent = it.alt;
+        a.style.display = 'block';
+        const z = this.z, A = this.A, W = z.w * z.s, H = z.h * z.s;
+        const l = Math.max(z.ox, 0), r = Math.min(z.ox + W, A.w), t = Math.max(z.oy, 0), b = Math.min(z.oy + H, A.h);
+        a.style.left = l + 'px'; a.style.width = Math.max(0, r - l) + 'px';
+        a.style.bottom = (this.barH + (A.h - b)) + 'px';
+        a.style.maxHeight = Math.max(30, b - t) + 'px';
+    }
+
+    /* ---------- otevření / zavření (FLIP: plynulý přesun z dlaždice a zpět) ---------- */
+    _lbOtevri(i) {
+        if (this.lbOpen) return;
+        this.lbOpen = true; this.idx = i; this.zavira = false; clearTimeout(this._tZav);
+        const lb = this.lb, img = this.limg, it = this.items[i], tile = this.tiles.get(i);
+        lb.style.display = 'block';
+        this.nav.className = 'g-nav lbm';
+        this._meritLb();
+        img.style.opacity = '1';
+        this.z.s = 1;
+        const z = this.z, A = this.A, m = 6;
+        const w = Math.min(A.w - 2 * m, (A.h - 2 * m) * it.k), h = w / it.k;
+        z.w = w; z.h = h; img.style.width = w + 'px'; img.style.height = h + 'px';
+        this._nactiObr(i, true);
+        const cx = (A.w - w) / 2, cy = (A.h - h) / 2;
+        z.ox = cx; z.oy = cy;
+        if (tile) {
+            const tr = tile.getBoundingClientRect(), inner = 4;      // okraj dlaždice
+            const sw = (tr.width - 2 * inner) / w;
+            img.style.transition = 'none';
+            img.style.transform = 'translate(' + (tr.left + inner) + 'px,' + (tr.top + inner) + 'px) scale(' + sw + ')';
+            tile.classList.add('skryty');
+            void img.offsetWidth;
+            lb.classList.add('on');
+            requestAnimationFrame(() => {
+                img.style.transition = 'transform .38s cubic-bezier(.2,.75,.25,1)';
+                img.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(1)';
+            });
+        } else {
+            img.style.transition = 'none'; img.style.transform = 'translate(' + cx + 'px,' + cy + 'px) scale(1)';
+            lb.classList.add('on');
+        }
+        this._navAkt(); this._alt();
+    }
+
+    // náhled je hned, velká verze se po dekódování vymění (stejný poměr stran, bez skoku)
+    _nactiObr(i, prvni) {
+        const it = this.items[i], img = this.limg;
+        img.src = it.src;
+        this.maxZ = 8;
+        if (it.full && it.full !== it.src) {
+            const big = new Image(); big.src = it.full;
+            const hot = () => { if (this.idx === i && this.lbOpen) { img.src = it.full; this._maxZ(); } };
+            (big.decode ? big.decode() : Promise.reject()).then(hot).catch(() => { big.onload = hot; });
+        } else if (img.complete) this._maxZ(); else img.onload = () => this._maxZ();
+    }
+    _maxZ() {
+        const nw = this.limg.naturalWidth, w = this.z.w || 1;
+        this.maxZ = clamp((nw || w * 3) / w * 1.5, 3, 20);
+    }
+
+    async _zmenFotku(smer) {
+        if (!this.lbOpen || this._mena) return;
+        const n = clamp(this.idx + smer, 0, this.items.length - 1); if (n === this.idx) return;
+        this._mena = true;
+        const img = this.limg;
+        img.style.transition = 'opacity .14s'; img.style.opacity = '0';
+        this.alt.style.display = 'none';
+        const pred = this.tiles.get(this.idx); if (pred) pred.classList.remove('skryty');
+        this.idx = n;
+        const nt = this.tiles.get(n); if (nt) nt.classList.add('skryty');
+        const it = this.items[n];
+        try { const big = new Image(); big.src = it.src; if (big.decode) await big.decode(); } catch (e) { }
+        await new Promise(r => setTimeout(r, 140));
+        this.z.s = 1;
+        this._nactiObr(n);
+        this._fitObr(false);
+        img.style.transition = 'opacity .18s'; img.style.opacity = '1';
+        this._ui();
+        this._mena = false;
+    }
+
+    // zajistí, že dlaždice obrázku existuje a je vidět (po procházení se mohl dostat na jinou stránku)
+    _zobrazDlazdici(i) {
+        const it = this.items[i];
+        let t = this.tiles.get(i);
+        const vid = t => { const r = t.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+        if (t && vid(t)) return t;
+        this.pg = it.s;
+        window.scrollTo({ top: this.y0() + it.s * this.Hp, behavior: 'auto' });
+        this._okno(false);
+        t = this.tiles.get(i);
+        if (t) { t.classList.add('v'); t.classList.add('skryty'); }
+        return t;
+    }
+
+    _lbZavri() {
+        if (!this.lbOpen || this.zavira) return;
+        this.zavira = true;
+        this.alt.style.display = 'none';
+        this.nav.className = 'g-nav ovm';
+        const i = this.idx, lb = this.lb, img = this.limg, z = this.z;
+        const tile = this._zobrazDlazdici(i);
+        this._navAkt();
+        lb.classList.remove('on');
+        if (tile) {
+            const tr = tile.getBoundingClientRect(), inner = 4, sw = (tr.width - 2 * inner) / z.w;
+            img.style.transition = 'transform .34s cubic-bezier(.4,0,.2,1)';
+            img.style.transform = 'translate(' + (tr.left + inner) + 'px,' + (tr.top + inner) + 'px) scale(' + sw + ')';
+        } else { img.style.transition = 'opacity .25s'; img.style.opacity = '0'; }
+        this._tZav = setTimeout(() => {
+            lb.style.display = 'none';
+            this.tiles.forEach(t => t.classList.remove('skryty'));
+            this.lbOpen = false; this.zavira = false;
+            this._navAkt();
+        }, 360);
+    }
+
+    /* ---------- ovládání: myš, touchpad, dotyk ---------- */
+    _stageEvents() {
+        const st = this.stage, lb = this.lb, P = new Map(); let g = null, lastTap = 0, lx = 0, ly = 0;
+        const hit = (x, y) => { const z = this.z; return x >= z.ox && x <= z.ox + z.w * z.s && y >= z.oy && y <= z.oy + z.h * z.s; };
+
+        st.addEventListener('pointerdown', e => {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            st.setPointerCapture(e.pointerId); P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+            const z = this.z;
+            if (P.size === 1) g = { x0: e.clientX, y0: e.clientY, t0: performance.now(), moved: false, ox: z.ox, oy: z.oy };
+            else if (P.size === 2) {
+                const [a, b] = [...P.values()];
+                g.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: z.s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, ox: z.ox, oy: z.oy }; g.moved = true;
+            }
+            this.limg.style.transition = 'none';
+            if (z.s > 1.001) st.classList.add('drag');
+        });
+        st.addEventListener('pointermove', e => {
+            const p = P.get(e.pointerId); if (!p || !g) return;
+            p.x = e.clientX; p.y = e.clientY;
+            if (P.size >= 2 && g.pinch) {                              // štípnutí dvěma prsty
+                const [a, b] = [...P.values()], d = Math.hypot(a.x - b.x, a.y - b.y), s2 = clamp(g.pinch.s * d / g.pinch.d, 1, this.maxZ);
+                const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, k = s2 / g.pinch.s;
+                this._nastavTr(s2, g.pinch.cx - (g.pinch.cx - g.pinch.ox) * k + (cx - g.pinch.cx), g.pinch.cy - (g.pinch.cy - g.pinch.oy) * k + (cy - g.pinch.cy), false);
+                return;
+            }
+            if (P.size === 1) {
+                const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+                if (Math.hypot(dx, dy) > 6) g.moved = true;
+                if (this.z.s > 1.001 && g.moved) this._nastavTr(this.z.s, g.ox + dx, g.oy + dy, false);   // tažení = posun
+            }
+        });
+        const konec = e => {
+            if (!P.has(e.pointerId)) return;
+            const p = P.get(e.pointerId); P.delete(e.pointerId); st.classList.remove('drag');
+            if (!g) return;
+            if (P.size === 1) {                                        // po štípnutí zůstal jeden prst: pokračuje posunem
+                const [r] = [...P.values()]; g = { x0: r.x, y0: r.y, t0: performance.now(), moved: true, ox: this.z.ox, oy: this.z.oy }; return;
+            }
+            if (P.size > 0) return;
+            const dx = p.x - g.x0, dy = p.y - g.y0, dt = performance.now() - g.t0, z = this.z;
+            if (e.type === 'pointerup' && !g.moved && dt < 400) {      // klepnutí / dvojklik
+                const now = performance.now();
+                if (now - lastTap < 320 && Math.hypot(p.x - lx, p.y - ly) < 30) {
+                    lastTap = 0;
+                    if (z.s > 1.001) this._zoomBod(1, p.x, p.y, true); else this._zoomBod(Math.min(2.5, this.maxZ), p.x, p.y, true);
+                } else {
+                    lastTap = now; lx = p.x; ly = p.y;
+                    if (!hit(p.x, p.y)) this._lbZavri();               // klepnutí mimo fotku zavře prohlížeč
+                }
+            } else if (e.type === 'pointerup' && z.s <= 1.001 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+                this._zmenFotku(dx < 0 ? 1 : -1);                      // švihnutí na další / předchozí
+            }
+            g = null;
+        };
+        st.addEventListener('pointerup', konec); st.addEventListener('pointercancel', konec);
+
+        lb.addEventListener('wheel', e => {
+            if (this.alt.contains(e.target) && this.alt.scrollHeight > this.alt.clientHeight) return;   // posuvník popisku
+            e.preventDefault();
+            const z = this.z, rect = this.stage.getBoundingClientRect(), px = e.clientX - rect.left, py = e.clientY - rect.top;
+            const touchpad = e.deltaMode === 0 && (Math.abs(e.deltaY) < 50 || e.deltaX !== 0) && !e.ctrlKey;
+            if (e.ctrlKey) this._zoomBod(z.s * Math.exp(-e.deltaY * 0.01), px, py, false);               // štípnutí na touchpadu / Ctrl+kolečko
+            else if (touchpad) { if (z.s > 1.001) this._nastavTr(z.s, z.ox - e.deltaX, z.oy - e.deltaY, false); }   // dva prsty = posun
+            else this._zoomBod(z.s * (e.deltaY < 0 ? 1.25 : 1 / 1.25), px, py, true);                    // kolečko myši
+        }, { passive: false });
+    }
+
+    _klavesy(e) {
+        if (e.key === 'Escape') { if (this.menu.style.display === 'flex') { this._menuZavri(); return; } if (this.lbOpen) this._lbZavri(); return; }
+        if (e.target && /^(input|textarea|select)$/i.test(e.target.tagName)) return;
+        if (e.key === 'i' || e.key === 'I') { this._nastavInfo(!this.info); return; }
+        if (!this.lbOpen) return;
+        const z = this.z, zoomed = z.s > 1.001;
+        const k = e.key;
+        if (k === 'ArrowRight') { e.preventDefault(); zoomed ? this._posun(-0.2, 0) : this._zmenFotku(1); }
+        else if (k === 'ArrowLeft') { e.preventDefault(); zoomed ? this._posun(0.2, 0) : this._zmenFotku(-1); }
+        else if (k === 'ArrowUp') { e.preventDefault(); this._posun(0, 0.2); }
+        else if (k === 'ArrowDown') { e.preventDefault(); this._posun(0, -0.2); }
+        else if (k === '+' || k === '=') this._zoomStred(1.6);
+        else if (k === '-' || k === '_') this._zoomStred(1 / 1.6);
+        else if (k === '0') this._zoomBod(1, this.A.w / 2, this.A.h / 2, true);
+        else if (k === ' ') e.preventDefault();
+    }
+}
+
+window.Galerie = Galerie;
+window.GalerieRozloz = rozlozStranky;
+})();
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    new Galerie('galerie', { gap: '1.5%', maxSirka: '45%', maxVyska: '60%', optVyska: '45%', optVyska: '45%'});
+    // new Galerie('galerie', { gap: '1.5%', maxSirka: '45%', maxVyska: '60%' });
+});
+</script>
+
+</body>
+</html>
